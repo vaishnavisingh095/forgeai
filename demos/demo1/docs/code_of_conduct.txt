@@ -1,0 +1,150 @@
+====================================================================
+OCEANTIDE SHIPPING GROUP — CODE OF CONDUCT
+Policy Number: HR-POL-001 | Effective: 1 January 2025
+Approved by: Board of Directors | Review Date: 31 December 2025
+====================================================================
+
+1. INTRODUCTION
+---------------
+OceanTide Shipping Group ("the Company") is committed to maintaining the
+highest standards of professional conduct, integrity, and respect in all its
+operations. This Code of Conduct applies to all shore-based employees,
+contractors, and consultants engaged by the Company across all locations.
+
+This Code is not exhaustive. Employees are expected to exercise good judgement
+and, when uncertain, consult their line manager or the Ethics & Compliance team
+(compliance@oceantide.com).
+
+2. PROFESSIONAL BEHAVIOUR
+--------------------------
+2.1  Respect and Dignity
+    Every employee is entitled to a workplace free from harassment, bullying,
+    intimidation, and discrimination on any grounds including but not limited to
+    race, gender, age, religion, sexual orientation, disability, or national
+    origin. The Company has a zero-tolerance policy towards workplace harassment.
+
+2.2  Communication Standards
+    All communication — verbal, written, and electronic — must be professional,
+    respectful, and considerate. Employees must not use Company communication
+    channels (email, Slack, Teams) for personal solicitation, political
+    campaigning, or distributing offensive material.
+
+2.3  Dress Code
+    Shore staff are expected to dress in business casual attire. Client-facing
+    roles and formal meetings may require business formal dress. Fridays are
+    designated as "casual Fridays" at the Singapore and Rotterdam offices.
+    Regional variations may apply — consult your local HR representative.
+
+3. CONFLICTS OF INTEREST
+-------------------------
+3.1  Employees must disclose any personal, financial, or family interest that
+    could conflict with their duties to the Company. Disclosures must be made
+    in writing to the Compliance team within 14 days of the conflict arising.
+
+3.2  Examples of conflicts include (but are not limited to):
+    - Holding a financial interest in a supplier, customer, or competitor.
+    - Accepting employment or consulting engagements outside the Company
+      without written approval from the divisional head.
+    - Engaging family members or close personal associates as vendors or
+      sub-contractors.
+
+3.3  Outside Employment
+    Employees may undertake outside employment provided it does not interfere
+    with their primary duties, create a conflict of interest, or involve a
+    competitor. Prior written approval from the line manager and HR is required.
+
+4. ANTI-BRIBERY AND CORRUPTION
+-------------------------------
+4.1  The Company strictly prohibits bribery, corruption, and facilitation
+    payments in any form, in accordance with the Singapore Prevention of
+    Corruption Act, the UK Bribery Act 2010, and the US Foreign Corrupt
+    Practices Act.
+
+4.2  Gifts and Hospitality
+    - Employees may accept or offer gifts valued at SGD 100 / USD 75 or less.
+    - Gifts exceeding this threshold must be declared to the Compliance team.
+    - Cash gifts are never permitted.
+    - Hospitality (meals, entertainment) must be reasonable, infrequent, and
+      always related to legitimate business purposes.
+
+4.3  Government Officials
+    Any interaction with government officials involving gifts, hospitality, or
+    facilitation must be pre-approved by the Legal department.
+
+5. CONFIDENTIALITY AND DATA PROTECTION
+---------------------------------------
+5.1  Employees must protect the confidentiality of all proprietary, commercial,
+    and personal data to which they have access. This obligation survives
+    termination of employment.
+
+5.2  Personal data of employees, clients, and business partners must be handled
+    in accordance with the Company's Data Protection Policy (IT-POL-005) and
+    all applicable data protection laws (PDPA, GDPR, etc.).
+
+5.3  Employees must not use personal email accounts, cloud storage services
+    (e.g., personal Google Drive, Dropbox), or USB drives for storing or
+    transmitting Company data unless authorised by IT Security.
+
+6. USE OF COMPANY ASSETS
+-------------------------
+6.1  Company equipment, software, and facilities are provided for business use.
+    Incidental personal use is permitted provided it does not interfere with
+    work, incur significant cost, or breach any policy.
+
+6.2  Employees are responsible for the security and proper maintenance of
+    Company assets assigned to them. Loss or damage must be reported to IT
+    Support (itsupport@oceantide.com) within 24 hours.
+
+6.3  Software Licensing
+    Employees must not install unauthorised software on Company devices. All
+    software requests must go through the IT Service Desk.
+
+7. HEALTH AND SAFETY
+---------------------
+7.1  The Company is committed to providing a safe and healthy workplace. All
+    employees must comply with local health and safety regulations and report
+    hazards, incidents, and near-misses via the HSE Portal.
+
+7.2  Alcohol and Substance Abuse
+    Employees must not be under the influence of alcohol or controlled
+    substances during working hours or while operating Company vehicles.
+    The Company offers an Employee Assistance Programme (EAP) for support
+    with substance-related issues — all enquiries are confidential.
+
+8. SOCIAL MEDIA
+---------------
+8.1  Employees must not post content that could damage the Company's reputation,
+    disclose confidential information, or be construed as an official Company
+    statement unless authorised by the Communications department.
+
+8.2  When posting about industry-related topics, employees should include a
+    disclaimer: "Views are my own and do not represent OceanTide Shipping Group."
+
+9. REPORTING VIOLATIONS (WHISTLEBLOWING)
+-----------------------------------------
+9.1  Employees who witness or suspect a breach of this Code are encouraged to
+    report it via:
+    - Their line manager
+    - The Ethics Hotline: +65 6100 7788
+    - Email: ethics@oceantide.com
+    - Anonymous online form: ethics.oceantide.com
+
+9.2  The Company prohibits retaliation against any employee who reports a concern
+    in good faith. Reports are investigated by the Internal Audit team and,
+    where warranted, referred to law enforcement.
+
+10. DISCIPLINARY ACTION
+------------------------
+Breaches of this Code may result in disciplinary action ranging from a written
+warning to termination of employment, depending on the severity and frequency
+of the offence. In cases involving criminal conduct, the Company will cooperate
+fully with law enforcement authorities.
+
+11. ACKNOWLEDGEMENT
+-------------------
+All employees must acknowledge receipt and understanding of this Code of
+Conduct upon joining the Company and annually thereafter via the HR Portal.
+
+====================================================================
+END OF CODE OF CONDUCT — Contact compliance@oceantide.com for queries.
+====================================================================

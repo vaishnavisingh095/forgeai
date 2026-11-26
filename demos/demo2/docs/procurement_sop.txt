@@ -1,0 +1,25 @@
+OCEANIC MARITIME FLEET — SHIP SPARES PROCUREMENT STANDARD OPERATING PROCEDURE (SOP)
+Document ID: SOP-PROC-04
+Owner: Fleet Technical & Procurement Department
+
+1. PURPOSE
+This SOP governs the requisition, approval, and ordering of marine spare parts for all vessels in the Oceanic Maritime Fleet.
+
+2. APPROVAL THRESHOLDS
+2.1 Up to $2,500 USD: Vessel Chief Engineer + Shore Superintendent approval.
+2.2 $2,501 to $15,000 USD: Fleet Technical Manager approval required.
+2.3 Above $15,000 USD: Director of Fleet Operations + Finance Controller dual sign-off required, plus minimum 2 competitive quotes unless OEM sole-source waiver is attached.
+
+3. STOCK & REQUISITION WORKFLOW
+3.1 Step 1 — Check Catalogue: Procurement officer must verify part_id, unit price, supplier, and in_stock status in spare_parts_catalog.csv.
+3.2 Step 2 — Calculate Total Landed Estimate: Include applicable bulk discounts (see PROC-TC-2026-V2 Section 2) and any expedited air freight or port launch fees (Section 3 & 4).
+3.3 Step 3 — Calculate Realistic Delivery Date:
+    - For in_stock = true: Delivery ETA = Today + lead_time_days (or 50% rounded up if expedited).
+    - For in_stock = false: Delivery ETA = Today + lead_time_days + category restocking buffer.
+    - Always check current date before quoting an exact calendar delivery date.
+3.4 Step 4 — Criticality Tagging:
+    - Safety & Navigation parts affecting class/flag compliance (e.g., EPIRB, Radar, Gyrocompass, CO2 valves) must be flagged as CLASS-CRITICAL and escalated if lead time exceeds 10 days.
+
+4. OUT-OF-SCOPE REQUESTS
+4.1 Procurement officers must NOT use this assistant for crew travel bookings, bunker fuel hedging, or HR/payroll inquiries.
+4.2 Do not quote prices for parts not listed in spare_parts_catalog.csv; state clearly that the part is not in the approved catalogue.

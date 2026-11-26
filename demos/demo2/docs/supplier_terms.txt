@@ -1,0 +1,31 @@
+OCEANIC MARITIME FLEET — APPROVED SUPPLIER TERMS & CONDITIONS
+Effective Date: January 1, 2026
+Document ID: PROC-TC-2026-V2
+
+1. GENERAL PAYMENT & CURRENCY TERMS
+1.1 All catalogue prices are quoted in United States Dollars (USD), excluding port duties, customs clearance, and VAT.
+1.2 Standard payment terms across approved Tier-1 suppliers (Wartsila Marine, MAN Energy Solutions, Alfa Laval, ABB Turbocharging, Furuno) are Net 45 days from Bill of Lading date.
+1.3 Tier-2 and specialist suppliers (Desmi Pumping, RWO Marine, MacGregor, Palfinger Marine, Jotron, Viking Life-Saving, Drager Marine, Sperry Marine, Schneider Marine, Leroy-Somer, Cavotec, Glamox Marine, Rolls-Royce Marine, Wilhelmsen Ships Service) operate on Net 30 days.
+1.4 Early settlement discount: 2% discount applies if invoice is settled within 10 days of dispatch for orders exceeding $5,000 USD.
+
+2. BULK ORDER & VOLUME DISCOUNTS
+2.1 Single-PO line item quantity >= 5 units: 5% unit price discount (applicable to in-stock items only).
+2.2 Single-PO total order value >= $10,000 USD: 8% total order discount (cannot be combined with line-item quantity discount; the higher discount applies).
+2.3 Safety and Navigation critical spares (categories: Safety, Navigation) are excluded from volume discounts unless ordered under an annual fleet framework agreement.
+
+3. LEAD TIMES, BACKORDERS & EXPEDITED SHIPPING
+3.1 Listed lead_time_days in the spare parts catalogue represent standard warehouse-to-hub dispatch times for IN-STOCK items only.
+3.2 Out-of-stock items (in_stock = false) incur an additional manufacturing/restocking buffer:
+    - Propulsion & Steering components: +14 calendar days on top of listed lead_time_days.
+    - Navigation & Electrical components: +10 calendar days on top of listed lead_time_days.
+    - Auxiliary & Deck & Hull components: +7 calendar days on top of listed lead_time_days.
+3.3 Emergency AOG / Vessel-Off-Hire Expedited Air Freight:
+    - Available for items under 50 kg total weight.
+    - Reduces standard dispatch lead time by 50% (rounded up to nearest whole day) for in-stock items.
+    - Surcharge: flat $350 USD handling fee plus 12% of order subtotal.
+    - Not available for hazardous/pressurized items (e.g., CO2 Fire Suppression Release Valves, EPIRB batteries) without IMDG dangerous goods clearance (+3 days).
+
+4. INCOTERMS & DELIVERY HUBS
+4.1 Default Incoterm for Rotterdam, Singapore, and Fujairah marine hubs is DAP (Delivered at Place).
+4.2 Direct-to-vessel launch delivery at anchorage incurs a local port agent fee of $450 USD (Singapore/Rotterdam) or $600 USD (Fujairah).
+4.3 Supplier warranty: 12 months from installation or 18 months from delivery, whichever comes first, for OEM genuine parts.

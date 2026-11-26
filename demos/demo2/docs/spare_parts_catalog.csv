@@ -1,0 +1,33 @@
+part_id,name,category,price_usd,supplier,lead_time_days,in_stock
+SP-1001,Main Engine Fuel Injector Nozzle,Propulsion,420.00,Wartsila Marine,7,true
+SP-1002,Cylinder Head Gasket Kit (6-Cyl),Propulsion,890.50,Wartsila Marine,10,true
+SP-1003,Turbocharger Rotor Assembly,Propulsion,6450.00,ABB Turbocharging,21,false
+SP-1004,Piston Ring Set 320mm,Propulsion,540.00,MAN Energy Solutions,14,true
+SP-1005,Exhaust Valve Spindle,Propulsion,1120.00,MAN Energy Solutions,12,true
+SP-1006,Lube Oil Purifier Bowl Seal,Auxiliary,145.00,Alfa Laval,5,true
+SP-1007,Plate Heat Exchanger Gasket Pack,Auxiliary,380.00,Alfa Laval,6,true
+SP-1008,Sea Water Cooling Pump Impeller,Auxiliary,620.00,Desmi Pumping,8,true
+SP-1009,Bilge Oily Water Separator Filter,Auxiliary,275.00,RWO Marine,4,true
+SP-1010,Fresh Water Generator Ejector Nozzle,Auxiliary,310.00,Alfa Laval,7,false
+SP-1011,Ballast Pump Mechanical Seal,Deck & Hull,495.00,Desmi Pumping,9,true
+SP-1012,Anchor Windlass Brake Lining Set,Deck & Hull,1350.00,MacGregor,15,true
+SP-1013,Hydraulic Hatch Cover Cylinder Seal,Deck & Hull,780.00,MacGregor,11,false
+SP-1014,Mooring Winch Solenoid Valve 24V,Deck & Hull,260.00,Rolls-Royce Marine,6,true
+SP-1015,Lifeboat Davit Wire Rope 18mm (50m),Safety,1890.00,Palfinger Marine,14,true
+SP-1016,CO2 Fire Suppression Release Valve,Safety,940.00,Wilhelmsen Ships Service,10,true
+SP-1017,Immersion Suit Neoprene XL,Safety,320.00,Viking Life-Saving,5,true
+SP-1018,EPIRB Hydrostatic Release Unit,Safety,115.00,Jotron,3,true
+SP-1019,Portable Gas Detector Sensor (O2/H2S),Safety,460.00,Drager Marine,7,true
+SP-1020,Radar Magnetron X-Band 25kW,Navigation,2150.00,Furuno,18,false
+SP-1021,Gyrocompass Repeater Display,Navigation,3400.00,Sperry Marine,25,false
+SP-1022,ECDIS Trackball Control Unit,Navigation,580.00,Furuno,9,true
+SP-1023,AIS Transponder GPS Antenna,Navigation,240.00,Jotron,4,true
+SP-1024,Echo Sounder Transducer 50/200kHz,Navigation,870.00,Furuno,12,true
+SP-1025,Main Switchboard ACB Trip Coil 230V,Electrical,510.00,Schneider Marine,8,true
+SP-1026,Alternator AVR Module,Electrical,1290.00,Leroy-Somer,14,true
+SP-1027,Shore Power Connection Socket 400A,Electrical,760.00,Cavotec,10,false
+SP-1028,Navigation Light LED Masthead 24V,Electrical,195.00,Glamox Marine,5,true
+SP-1029,Engine Room Exhaust Fan Motor 15kW,Electrical,2480.00,ABB Marine,16,true
+SP-1030,Steering Gear Hydraulic Proportional Valve,Steering,1670.00,Rolls-Royce Marine,13,true
+SP-1031,Rudder Angle Transmitter Potentiometer,Steering,430.00,Sperry Marine,7,true
+SP-1032,Stern Tube Aft Seal Ring Set,Propulsion,3950.00,Wartsila Marine,19,false

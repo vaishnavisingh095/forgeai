@@ -1,0 +1,63 @@
+# ───────────────────────────────────────────────────────────
+# ForgeAI – master configuration
+# ───────────────────────────────────────────────────────────
+
+model:
+  provider: "openai"          # openai | anthropic | ollama | litellm
+  name: "gpt-4o-mini"         # model identifier understood by the provider
+  temperature: 0.3
+  max_tokens: 4096
+  fallback_provider: "ollama"
+  fallback_name: "llama3"
+
+budget:
+  max_iterations: 3           # iterative-refinement cap
+  token_limit: 500000         # hard spend ceiling (prompt + completion)
+
+retrieval:
+  default_chunk_size: 500     # approximate tokens per chunk
+  default_chunk_overlap: 50   # overlap tokens between adjacent chunks
+  default_top_k: 5
+  default_similarity_threshold: 0.4
+
+tools:
+  - name: csv_lookup
+    description: >
+      Look up rows in a CSV file where a given column matches a value.
+      Returns matching rows as a list of dictionaries.
+    parameters:
+      file_path:
+        type: string
+        description: Path to the CSV file
+      column:
+        type: string
+        description: Column name to search
+      value:
+        type: string
+        description: Value to match
+
+  - name: calculate
+    description: >
+      Safely evaluate a mathematical expression and return the numeric result.
+      Supports standard arithmetic, exponentiation, and common math functions.
+    parameters:
+      expression:
+        type: string
+        description: Mathematical expression to evaluate (e.g. "2 + 3 * 4")
+
+  - name: fetch_weather
+    description: >
+      Fetch current weather data for a geographic location using the
+      Open-Meteo free API. Returns temperature, wind speed, and conditions.
+    parameters:
+      latitude:
+        type: number
+        description: Latitude of the location
+      longitude:
+        type: number
+        description: Longitude of the location
+
+  - name: current_date
+    description: >
+      Return today's date as an ISO-8601 string (YYYY-MM-DD).
+    parameters: {}
