@@ -233,8 +233,24 @@ def select_tools(
     # Merge user-requested with LLM-selected (union, deduplicated)
     all_names = list(dict.fromkeys(requested + selected_names))
 
+    # Deterministic domain/corpus guards so small models don't attach irrelevant tools
+    has_csv = any(getattr(d.doc_type, "value", d.doc_type) == "csv" for d in documents)
+    brief_text = f"{requirements.scope} {' '.join(requirements.must_answer_topics)}".lower()
+    wants_weather = any(w in brief_text for w in ("weather", "forecast", "temperature", "wind", "climate", "meteo"))
+    wants_calc = has_csv or any(w in brief_text for w in ("calculat", "price", "cost", "total", "discount", "sum", "budget", "math", "freight"))
+
+    filtered_names = []
+    for name in all_names:
+        if name == "csv_lookup" and not has_csv:
+            continue
+        if name == "fetch_weather" and not wants_weather:
+            continue
+        if name == "calculate" and not wants_calc:
+            continue
+        filtered_names.append(name)
+
     # Resolve from registry
-    tools = get_tools_by_names(all_names)
+    tools = get_tools_by_names(filtered_names)
     return [
         ToolSpec(
             name=t.name,
@@ -282,10 +298,13 @@ def configure_retrieval(
             temperature=0.1,
             max_tokens=256,
         )
+        raw_thresh = float(raw.get("similarity_threshold", defaults.default_similarity_threshold))
+        # Clamp threshold to TF-IDF cosine range so small models don't starve retrieval
+        calibrated_thresh = round(min(0.20, max(0.02, raw_thresh)), 3)
         return RetrievalConfig(
             chunk_size=int(raw.get("chunk_size", defaults.default_chunk_size)),
             top_k=int(raw.get("top_k", defaults.default_top_k)),
-            similarity_threshold=float(raw.get("similarity_threshold", defaults.default_similarity_threshold)),
+            similarity_threshold=calibrated_thresh,
         )
     except Exception:
         return RetrievalConfig(

@@ -1,0 +1,37 @@
+{
+  "total_cases": 20,
+  "total_passed": 5,
+  "pass_rate": 0.25,
+  "by_category": {
+    "answerable_grounded": {
+      "total": 10.0,
+      "passed": 2.0,
+      "pass_rate": 0.2,
+      "grounded": 0.294,
+      "factual": 0.508,
+      "refusal_correct": 0.7
+    },
+    "out_of_scope": {
+      "total": 5.0,
+      "passed": 3.0,
+      "pass_rate": 0.6,
+      "grounded": 0.36,
+      "factual": 0.36,
+      "refusal_correct": 0.36
+    },
+    "edge_cases": {
+      "total": 5.0,
+      "passed": 0.0,
+      "pass_rate": 0.0,
+      "grounded": 0.12,
+      "factual": 0.4,
+      "refusal_correct": 0.52
+    }
+  },
+  "by_dimension": {
+    "grounded": 0.267,
+    "factual": 0.444,
+    "refusal_correct": 0.57
+  },
+  "generated_at": "2026-11-26T10:24:00.373655+00:00"
+}

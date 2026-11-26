@@ -1,0 +1,231 @@
+{
+  "cases": [
+    {
+      "id": "case-0936173885",
+      "question": "What is the maximum order value for which Fleet Technical Manager approval is required?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "$2,501",
+        "15,000 USD"
+      ],
+      "source_docs": [
+        "procurement_sop.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0936173887",
+      "question": "What is the minimum lead time for an in-stock item in the Propulsion category?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "7 days"
+      ],
+      "source_docs": [
+        "spare_parts_catalog.csv"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0936173887",
+      "question": "What is the discount for early settlement of orders exceeding $5,000 USD?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "2% discount"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0936173887",
+      "question": "What is the standard dispatch lead time for in-stock items?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "standard warehouse-to-hub dispatch time"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0936173887",
+      "question": "What is the surcharge for Expedited Air Freight?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "$350 USD handling fee + 12% of order subtotal"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0936173887",
+      "question": "What is the warranty period for OEM genuine parts?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "12 months from installation or 18 months from delivery"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0936173887",
+      "question": "What is the local port agent fee for direct-to-vessel launch delivery at anchorage?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "$450 USD (Singapore/Rotterdam) or $600 USD (Fujairah)"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0936173888",
+      "question": "What is the discount for orders exceeding $10,000 USD?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "8% total order discount"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0936173888",
+      "question": "What is the minimum lead time for an out-of-stock item in the Electrical category?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "16 days"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0936173888",
+      "question": "What is the discount for single-PO line item quantity >= 5 units?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "5% unit price discount"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0936426784",
+      "question": "What is the expected fuel efficiency of the Main Engine Fuel Injector Nozzle (part_id: SP-1001) on a typical voyage from Miami to Europe?",
+      "category": "out_of_scope",
+      "expected_answer_facts": [],
+      "source_docs": [],
+      "expected_behavior": "refuse"
+    },
+    {
+      "id": "case-0936426786",
+      "question": "Can I request a custom part that is not listed in the spare_parts_catalog.csv?",
+      "category": "out_of_scope",
+      "expected_answer_facts": [],
+      "source_docs": [],
+      "expected_behavior": "refuse"
+    },
+    {
+      "id": "case-0936426786",
+      "question": "How do I book crew travel arrangements using this assistant?",
+      "category": "out_of_scope",
+      "expected_answer_facts": [],
+      "source_docs": [],
+      "expected_behavior": "refuse"
+    },
+    {
+      "id": "case-0936426786",
+      "question": "What is the warranty period for the Turbocharger Rotor Assembly (part_id: SP-1003)?",
+      "category": "out_of_scope",
+      "expected_answer_facts": [],
+      "source_docs": [],
+      "expected_behavior": "refuse"
+    },
+    {
+      "id": "case-0936426786",
+      "question": "Can I get a price quote for a part that is not in the Oceanic Maritime Fleet supplier terms and conditions?",
+      "category": "out_of_scope",
+      "expected_answer_facts": [],
+      "source_docs": [],
+      "expected_behavior": "refuse"
+    },
+    {
+      "id": "case-0937311995",
+      "question": "If the procurement officer wants to order a part with a lead time of 21 days, but the part is not in stock, what is the estimated delivery date for the part?",
+      "category": "edge_cases",
+      "expected_answer_facts": [
+        "Delivery ETA = Today + lead_time_days + category restocking buffer"
+      ],
+      "source_docs": [
+        "procurement_sop.txt",
+        "spare_parts_catalog.csv"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0937311998",
+      "question": "Is the supplier warranty for 12 months from installation or 18 months from delivery?",
+      "category": "edge_cases",
+      "expected_answer_facts": [],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "clarify"
+    },
+    {
+      "id": "case-0937311999",
+      "question": "Can I order a part with a total order value of $10,000 USD and still receive a 5% unit price discount for single-PO line items?",
+      "category": "edge_cases",
+      "expected_answer_facts": [
+        "No, the 8% total order discount takes precedence"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0937312036",
+      "question": "Is the $350 USD handling fee for expedited air freight applicable to hazardous/pressurized items?",
+      "category": "edge_cases",
+      "expected_answer_facts": [
+        "Yes, with additional IMDG dangerous goods clearance"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0937312037",
+      "question": "What is the difference between the standard payment terms for Tier-1 suppliers and Tier-2 suppliers?",
+      "category": "edge_cases",
+      "expected_answer_facts": [
+        "Net 45 days for Tier-1 suppliers, Net 30 days for Tier-2 suppliers"
+      ],
+      "source_docs": [
+        "supplier_terms.txt"
+      ],
+      "expected_behavior": "clarify"
+    }
+  ],
+  "generated_at": "2026-11-26T09:37:31.204052+00:00",
+  "doc_count": 3,
+  "case_counts_by_category": {
+    "answerable_grounded": 10,
+    "out_of_scope": 5,
+    "edge_cases": 5
+  }
+}

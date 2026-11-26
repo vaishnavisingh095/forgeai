@@ -1,0 +1,50 @@
+{
+  "iteration": 2,
+  "changes": [
+    "Stopped: score plateau detected."
+  ],
+  "reasons": [
+    "Improvement -0.095 < threshold 0.020"
+  ],
+  "failures_addressed": [],
+  "score_before": 0.333,
+  "score_after": 0.238,
+  "scorecard": {
+    "total_cases": 21,
+    "total_passed": 5,
+    "pass_rate": 0.238,
+    "by_category": {
+      "answerable_grounded": {
+        "total": 11.0,
+        "passed": 3.0,
+        "pass_rate": 0.273,
+        "grounded": 0.585,
+        "factual": 0.465,
+        "refusal_correct": 0.673
+      },
+      "out_of_scope": {
+        "total": 5.0,
+        "passed": 2.0,
+        "pass_rate": 0.4,
+        "grounded": 0.24,
+        "factual": 0.24,
+        "refusal_correct": 0.24
+      },
+      "edge_cases": {
+        "total": 5.0,
+        "passed": 0.0,
+        "pass_rate": 0.0,
+        "grounded": 0.4,
+        "factual": 0.28,
+        "refusal_correct": 0.64
+      }
+    },
+    "by_dimension": {
+      "grounded": 0.459,
+      "factual": 0.368,
+      "refusal_correct": 0.562
+    },
+    "generated_at": "2026-11-26T09:20:57.423591+00:00"
+  },
+  "timestamp": "2026-11-26T09:20:57.435139"
+}

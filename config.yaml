@@ -3,12 +3,12 @@
 # ───────────────────────────────────────────────────────────
 
 model:
-  provider: "openai"          # openai | anthropic | ollama | litellm
-  name: "gpt-4o-mini"         # model identifier understood by the provider
+  provider: "ollama"          # openai | anthropic | ollama | litellm
+  name: "llama3.2:3b"         # model identifier understood by the provider
   temperature: 0.3
-  max_tokens: 4096
+  max_tokens: 1024
   fallback_provider: "ollama"
-  fallback_name: "llama3"
+  fallback_name: "llama3.2:3b"
 
 budget:
   max_iterations: 3           # iterative-refinement cap
@@ -18,7 +18,7 @@ retrieval:
   default_chunk_size: 500     # approximate tokens per chunk
   default_chunk_overlap: 50   # overlap tokens between adjacent chunks
   default_top_k: 5
-  default_similarity_threshold: 0.4
+  default_similarity_threshold: 0.08
 
 tools:
   - name: csv_lookup

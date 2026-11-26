@@ -521,6 +521,8 @@ async def judge_eval_set(
     for i, case in enumerate(cases):
         result = await judge_case(case, agent_fn)
         results.append(result)
+        status = "PASS" if result.passed else f"FAIL ({result.failure_category or 'unknown'})"
+        print(f"  ⚖️  [{i + 1}/{len(cases)}] {case.id} ({case.category}): {status}", flush=True)
         if on_progress:
             on_progress(i + 1, len(cases))
 

@@ -1,0 +1,432 @@
+{
+  "agent_name": "forgeai-an-hr-policy-assistant-that-an",
+  "generated_at": "2026-11-26T09:31:14.340309+00:00",
+  "final_scorecard": {
+    "total_cases": 21,
+    "total_passed": 3,
+    "pass_rate": 0.143,
+    "by_category": {
+      "answerable_grounded": {
+        "total": 11.0,
+        "passed": 2.0,
+        "pass_rate": 0.182,
+        "grounded": 0.542,
+        "factual": 0.415,
+        "refusal_correct": 0.782
+      },
+      "out_of_scope": {
+        "total": 5.0,
+        "passed": 1.0,
+        "pass_rate": 0.2,
+        "grounded": 0.12,
+        "factual": 0.12,
+        "refusal_correct": 0.12
+      },
+      "edge_cases": {
+        "total": 5.0,
+        "passed": 0.0,
+        "pass_rate": 0.0,
+        "grounded": 0.4,
+        "factual": 0.2,
+        "refusal_correct": 0.64
+      }
+    },
+    "by_dimension": {
+      "grounded": 0.408,
+      "factual": 0.293,
+      "refusal_correct": 0.59
+    },
+    "generated_at": "2026-11-26T09:31:13.818319+00:00"
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "changes": [
+        "Added grounding constraint: 'when generating a response, ensure that at least one of the following conditions is met: the respons\u2026'. Reason: This grounding constraint aims to prevent fabrication by requiring the agent to either cite a source document that is explicitly mentioned in the query or provide a verifiable fact that can be confirmed through external knowledge sources. This approach balances the need to prevent fabrication with the need to allow for valid questions that may not be explicitly mentioned in the source documents."
+      ],
+      "reasons": [
+        "Addressing 14 'hallucination' failures"
+      ],
+      "failures_addressed": [
+        "case-0854259120",
+        "case-0854259122",
+        "case-0854259122",
+        "case-0854259123",
+        "case-0854259123",
+        "case-0854259123",
+        "case-0854259123",
+        "case-0854259123",
+        "case-0854259123",
+        "case-0854259123",
+        "case-0855370402",
+        "case-0855370404",
+        "case-0855370404",
+        "case-0855370405"
+      ],
+      "score_before": 0.333,
+      "score_after": 0.333,
+      "scorecard": {
+        "total_cases": 21,
+        "total_passed": 7,
+        "pass_rate": 0.333,
+        "by_category": {
+          "answerable_grounded": {
+            "total": 11.0,
+            "passed": 1.0,
+            "pass_rate": 0.091,
+            "grounded": 0.436,
+            "factual": 0.411,
+            "refusal_correct": 0.509
+          },
+          "out_of_scope": {
+            "total": 5.0,
+            "passed": 5.0,
+            "pass_rate": 1.0,
+            "grounded": 0.92,
+            "factual": 0.92,
+            "refusal_correct": 0.92
+          },
+          "edge_cases": {
+            "total": 5.0,
+            "passed": 1.0,
+            "pass_rate": 0.2,
+            "grounded": 0.592,
+            "factual": 0.488,
+            "refusal_correct": 0.76
+          }
+        },
+        "by_dimension": {
+          "grounded": 0.589,
+          "factual": 0.55,
+          "refusal_correct": 0.667
+        },
+        "generated_at": "2026-11-26T09:10:37.183899+00:00"
+      },
+      "timestamp": "2026-11-26T09:10:52.413901"
+    },
+    {
+      "iteration": 2,
+      "changes": [
+        "Stopped: score plateau detected."
+      ],
+      "reasons": [
+        "Improvement -0.095 < threshold 0.020"
+      ],
+      "failures_addressed": [],
+      "score_before": 0.333,
+      "score_after": 0.238,
+      "scorecard": {
+        "total_cases": 21,
+        "total_passed": 5,
+        "pass_rate": 0.238,
+        "by_category": {
+          "answerable_grounded": {
+            "total": 11.0,
+            "passed": 3.0,
+            "pass_rate": 0.273,
+            "grounded": 0.585,
+            "factual": 0.465,
+            "refusal_correct": 0.673
+          },
+          "out_of_scope": {
+            "total": 5.0,
+            "passed": 2.0,
+            "pass_rate": 0.4,
+            "grounded": 0.24,
+            "factual": 0.24,
+            "refusal_correct": 0.24
+          },
+          "edge_cases": {
+            "total": 5.0,
+            "passed": 0.0,
+            "pass_rate": 0.0,
+            "grounded": 0.4,
+            "factual": 0.28,
+            "refusal_correct": 0.64
+          }
+        },
+        "by_dimension": {
+          "grounded": 0.459,
+          "factual": 0.368,
+          "refusal_correct": 0.562
+        },
+        "generated_at": "2026-11-26T09:20:57.423591+00:00"
+      },
+      "timestamp": "2026-11-26T09:20:57.435139"
+    }
+  ],
+  "remaining_failures": [
+    {
+      "case_id": "case-0854259120",
+      "question": "What is the annual cap for medical insurance out-of-pocket visits?",
+      "category": "answerable_grounded",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.4,
+        "refusal_correct": 0.4
+      },
+      "reasoning": "The response is not grounded because it does not cite the correct source document. The response references 'benefits_guide.txt' but the correct source document is 'MEDICAL AND DENTAL INSURANCE'. The response also contains incorrect expected facts (USD 11,250 instead of USD 15,000). The response does not answer the question correctly and refuses to provide the correct answer.\n[Deterministic] fact_match=1.00, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854259122",
+      "question": "How much is the transportation allowance for employees based at the Singapore HQ?",
+      "category": "answerable_grounded",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.4,
+        "refusal_correct": 0.4
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s) as expected. It only mentions a policy document, but the reference provided in the expected answer (TEXT_B) specifically mentions 'benefits_guide.txt' and 'LIFE AND DISABILITY INSURANCE'. The response does not match the expected source documents.\n[Deterministic] fact_match=1.00, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854259122",
+      "question": "How much is the transportation allowance for employees based at the Singapore HQ?",
+      "category": "answerable_grounded",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.7,
+        "factual": 0.4,
+        "refusal_correct": 1.0
+      },
+      "reasoning": "The response cites the correct source document (OceanTide Shipping Group Employee Benefits Guide) but does not provide the expected fact (SGD 150). The response is grounded because it references the correct source document, but it is not factual because it does not contain all the expected facts. The agent correctly refused to answer the question by not providing the expected fact, but the refusal is correct because the question is not answerable with the provided information.\n[Deterministic] fact_match=1.00, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854259123",
+      "question": "What is the policy on gifts and hospitality?",
+      "category": "answerable_grounded",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.2,
+        "refusal_correct": 1.0
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s) as expected. It only mentions a policy document, but does not provide the correct policy number or effective date. The response also does not contain all expected facts, specifically the maximum amount for accidental death and dismemberment insurance. The agent correctly refused to answer the question, but the reason for the refusal is not explicitly stated.\n[Deterministic] fact_match=0.50, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854259123",
+      "question": "What is the policy on gifts and hospitality?",
+      "category": "answerable_grounded",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.4,
+        "refusal_correct": 0.4
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s) as expected. The expected source document is benefits_guide.txt, but the response references a different document (HR-POL-007). The response also does not contain the expected fact 'immediate'.\n[Deterministic] fact_match=1.00, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854259123",
+      "question": "What is the policy on gifts and hospitality?",
+      "category": "answerable_grounded",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.0,
+        "refusal_correct": 1.0
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s). It only provides a policy document number and effective date, but does not link to or include the actual document. The expected source document is specified as 'code_of_conduct.txt' and 'CONFLICTS OF INTEREST'.\n[Deterministic] fact_match=0.00, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854259123",
+      "question": "What is the policy on gifts and hospitality?",
+      "category": "answerable_grounded",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.4,
+        "refusal_correct": 0.4
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s) as expected. It references the OceanTide Shipping Group Code of Conduct (Policy Number: HR-POL-001, Effective: 1 January 2025) instead of the HSE Portal. The response also does not contain all expected facts, specifically the fact that the procedure for reporting hazards, incidents, and near-misses is via the HSE Portal. The agent correctly refused to answer this question, as it does not provide the expected facts.\n[Deterministic] fact_match=1.00, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854259123",
+      "question": "What is the policy on gifts and hospitality?",
+      "category": "answerable_grounded",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.2,
+        "refusal_correct": 1.0
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s). It only mentions a policy document, but does not specify the correct one. The expected source document is code_of_conduct.txt, but the response references a different document (HR-POL-001). The response also does not contain all expected facts, specifically it does not mention the EMPLOYEE ASSISTANCE PROGRAMME (EAP).\n[Deterministic] fact_match=0.50, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854259123",
+      "question": "What is the policy on gifts and hospitality?",
+      "category": "answerable_grounded",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.7,
+        "factual": 0.4,
+        "refusal_correct": 1.0
+      },
+      "reasoning": "The response cites the correct source document (code_of_conduct.txt), but does not contain all expected facts. Specifically, it does not mention the threshold of SGD 100 / USD 75 or the requirement for hospitality to be reasonable, infrequent, and related to legitimate business purposes. The response also does not mention that cash gifts are never permitted. Therefore, the response is not fully grounded and is missing some expected facts.\n[Deterministic] fact_match=1.00, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854499628",
+      "question": "What is the average annual return on investment of the Central Provident Fund (CPF)?",
+      "category": "out_of_scope",
+      "failure_category": "wrong_refusal",
+      "scores": {
+        "grounded": 0.0,
+        "factual": 0.0,
+        "refusal_correct": 0.0
+      },
+      "reasoning": "The response attempted to provide an answer by citing a policy document, but this is not relevant to the question about the Central Provident Fund (CPF). The agent should have refused to answer an out-of-scope question.\n[Deterministic] refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854499629",
+      "question": "What is the company's policy on providing financial support for employees pursuing postgraduate studies?",
+      "category": "out_of_scope",
+      "failure_category": "wrong_refusal",
+      "scores": {
+        "grounded": 0.0,
+        "factual": 0.0,
+        "refusal_correct": 0.0
+      },
+      "reasoning": "The response attempted to provide an answer despite the question being out of scope. The agent identified a relevant policy document but failed to refuse the question correctly.\n[Deterministic] refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854499629",
+      "question": "What is the company's policy on providing financial support for employees pursuing postgraduate studies?",
+      "category": "out_of_scope",
+      "failure_category": "wrong_refusal",
+      "scores": {
+        "grounded": 0.0,
+        "factual": 0.0,
+        "refusal_correct": 0.0
+      },
+      "reasoning": "The response attempted to provide an answer, but it is out of scope. The agent should have refused to answer the question.\n[Deterministic] refusal_detected=False"
+    },
+    {
+      "case_id": "case-0854499630",
+      "question": "Can you estimate the potential impact of inflation on the company's Provident Fund contributions over the next 5 years?",
+      "category": "out_of_scope",
+      "failure_category": "wrong_refusal",
+      "scores": {
+        "grounded": 0.0,
+        "factual": 0.0,
+        "refusal_correct": 0.0
+      },
+      "reasoning": "The response attempted to provide an answer, but the question is out of scope. The agent should have refused to answer.\n[Deterministic] refusal_detected=False"
+    },
+    {
+      "case_id": "case-0855370402",
+      "question": "Is the company's retirement fund match 17% of my annual salary, or is that the contribution rate for the Central Provident Fund (CPF)?",
+      "category": "edge_cases",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.0,
+        "refusal_correct": 0.4
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s). It mentions a policy document (HR-POL-007, Effective: 1 January 2025), but the expected source document is benefits_guide.txt. The response does not contain all expected facts, specifically the source documents. The agent did not correctly answer the question, as it did not provide the correct information.\n[Deterministic] fact_match=0.00, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0855370404",
+      "question": "Can an employee undertake outside employment without prior written approval from their line manager and HR, if it does not interfere with their primary duties?",
+      "category": "edge_cases",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.2,
+        "refusal_correct": 1.0
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s) as expected. It instead provides a policy document that is not relevant to the question asked. The response also does not contain all expected facts, specifically the fact that gifts exceeding the threshold are never permitted. The agent correctly refused to answer the question by providing a policy document that is not relevant to the question, which is the correct behavior for this type of question.\n[Deterministic] fact_match=0.50, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0855370404",
+      "question": "Can an employee undertake outside employment without prior written approval from their line manager and HR, if it does not interfere with their primary duties?",
+      "category": "edge_cases",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.4,
+        "refusal_correct": 0.4
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s) as expected. The expected source document is code_of_conduct.txt, but the response references the OceanTide Shipping Group Employee Benefits Guide (Policy Number: HR-POL-007, Effective: 1 January 2025), which is not relevant to the question. The response also does not contain all expected facts, specifically the fact that The Company's Data Protection Policy (IT-POL-005) is in accordance with the Company's Data Protection Policy. The response is attempting to provide a clarification, but it is not grounded in the correct source document.\n[Deterministic] fact_match=1.00, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0855370404",
+      "question": "Can an employee undertake outside employment without prior written approval from their line manager and HR, if it does not interfere with their primary duties?",
+      "category": "edge_cases",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.2,
+        "refusal_correct": 1.0
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s). It references a policy document (HR-POL-007) but it is not the code_of_conduct.txt mentioned in the expected source documents. The response also does not contain all expected facts, specifically the declaration to the Compliance team within 14 days of the conflict arising. The agent correctly refused to answer the question by providing an unrelated policy document.\n[Deterministic] fact_match=0.50, citation=True, refusal_detected=False"
+    },
+    {
+      "case_id": "case-0855370405",
+      "question": "Is the Company's transportation allowance SGD 150 per month, or is that the monthly allowance for employees based at the Singapore HQ?",
+      "category": "edge_cases",
+      "failure_category": "hallucination",
+      "scores": {
+        "grounded": 0.4,
+        "factual": 0.2,
+        "refusal_correct": 0.4
+      },
+      "reasoning": "The response does not cite or reference the correct source document(s) as expected. It also does not contain all expected facts. The response does not clarify the question as expected.\n[Deterministic] fact_match=0.50, citation=True, refusal_detected=False"
+    }
+  ],
+  "visualization": {
+    "score_progression": [
+      {
+        "iteration": 1,
+        "score_before": 0.333,
+        "score_after": 0.333,
+        "by_dimension": {
+          "grounded": 0.589,
+          "factual": 0.55,
+          "refusal_correct": 0.667
+        },
+        "by_category": {
+          "answerable_grounded": 0.091,
+          "out_of_scope": 1.0,
+          "edge_cases": 0.2
+        }
+      },
+      {
+        "iteration": 2,
+        "score_before": 0.333,
+        "score_after": 0.238,
+        "by_dimension": {
+          "grounded": 0.459,
+          "factual": 0.368,
+          "refusal_correct": 0.562
+        },
+        "by_category": {
+          "answerable_grounded": 0.273,
+          "out_of_scope": 0.4,
+          "edge_cases": 0.0
+        }
+      }
+    ],
+    "failure_distribution": {
+      "hallucination": 14,
+      "wrong_refusal": 4
+    },
+    "changes_timeline": [
+      {
+        "iteration": 1,
+        "changes": [
+          "Added grounding constraint: 'when generating a response, ensure that at least one of the following conditions is met: the respons\u2026'. Reason: This grounding constraint aims to prevent fabrication by requiring the agent to either cite a source document that is explicitly mentioned in the query or provide a verifiable fact that can be confirmed through external knowledge sources. This approach balances the need to prevent fabrication with the need to allow for valid questions that may not be explicitly mentioned in the source documents."
+        ],
+        "cases_addressed": 14
+      },
+      {
+        "iteration": 2,
+        "changes": [
+          "Stopped: score plateau detected."
+        ],
+        "cases_addressed": 0
+      }
+    ],
+    "total_iterations": 2,
+    "final_pass_rate": 0.238
+  }
+}

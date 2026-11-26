@@ -45,30 +45,30 @@ def _stage_intake(brief: str, doc_folder: str, interactive: bool) -> Requirement
     from forgeai.intake_interviewer import run_intake
 
     console.print(Rule("[bold]Stage 1 · Intake Interview[/bold]"))
-    return run_intake(brief=brief, doc_folder=doc_folder, interactive=interactive)
+    return run_intake(brief=brief, document_folder=doc_folder, auto=not interactive)
 
 
 def _stage_groundability(requirements: Requirements, doc_folder: str):
     """Check document coverage for the requirements."""
-    from forgeai.groundability_guard import check_groundability
-    from forgeai.document_loader import load_folder
+    from forgeai.groundability_guard import run_groundability_check
+    from forgeai.document_loader import load_documents
 
     console.print(Rule("[bold]Stage 2 · Groundability Check[/bold]"))
-    documents = load_folder(doc_folder)
-    return check_groundability(requirements=requirements, documents=documents)
+    documents = load_documents(doc_folder)
+    return run_groundability_check(requirements=requirements, documents=documents)
 
 
 def _stage_generate(requirements, groundability_report, doc_folder: str) -> AgentDefinition:
     """Generate the agent definition."""
     from forgeai.agent_generator import generate_agent
-    from forgeai.document_loader import load_folder
+    from forgeai.document_loader import load_documents
 
     console.print(Rule("[bold]Stage 3 · Agent Generation[/bold]"))
-    documents = load_folder(doc_folder)
+    documents = load_documents(doc_folder)
     return generate_agent(
         requirements=requirements,
         documents=documents,
-        groundability_report=groundability_report,
+        groundability=groundability_report,
     )
 
 
@@ -371,15 +371,17 @@ def run_factory(
     # ── Build quality report ─────────────────────────────────
     console.print(Rule("[bold]📝 Final Report[/bold]"))
     if score_card and eval_set:
-        from forgeai.reporter import generate_report, save_report
+        from forgeai.reporter import generate_report_enriched, save_report
 
-        quality_report = generate_report(
-            scorecard=score_card,
+        quality_report = generate_report_enriched(
             iteration_logs=iteration_logs,
-            results=final_results,
-            cases=eval_set.cases,
+            final_results=final_results,
+            final_scorecard=score_card,
+            eval_cases=eval_set.cases,
+            agent_name=agent_def.name if agent_def else "ForgeAI Agent",
         )
-        save_report(quality_report, str(out))
+        save_report(quality_report, str(out), prefix="quality_report")
+        _save_text(quality_report.markdown, out / "report.md")
         report_md = quality_report.markdown
     else:
         quality_report = QualityReport(

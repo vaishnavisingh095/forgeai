@@ -1,0 +1,49 @@
+{
+  "coverage_map": [
+    {
+      "topic": "Spare parts for Oceanic Maritime Fleet",
+      "is_covered": true,
+      "supporting_chunks": [
+        0,
+        0,
+        1
+      ],
+      "confidence": 0.8,
+      "notes": "Chunk 0 in procurement_sop.txt verified (conf=0.80); Chunk 0 in supplier_terms.txt verified (conf=0.80); Chunk 1 in supplier_terms.txt verified (conf=0.80)"
+    },
+    {
+      "topic": "Pricing and stock availability",
+      "is_covered": true,
+      "supporting_chunks": [
+        0,
+        0,
+        0
+      ],
+      "confidence": 0.9,
+      "notes": "Chunk 0 in procurement_sop.txt verified (conf=0.80); Chunk 0 in spare_parts_catalog.csv verified (conf=0.90); Chunk 0 in supplier_terms.txt verified (conf=0.80)"
+    },
+    {
+      "topic": "Order totals with bulk discounts or freight",
+      "is_covered": true,
+      "supporting_chunks": [
+        0,
+        0,
+        1
+      ],
+      "confidence": 0.8,
+      "notes": "Chunk 0 in procurement_sop.txt verified (conf=0.80); Chunk 0 in supplier_terms.txt verified (conf=0.80); Chunk 1 in supplier_terms.txt verified (conf=0.80)"
+    },
+    {
+      "topic": "Delivery timelines based on supplier terms and procurement SOPs",
+      "is_covered": true,
+      "supporting_chunks": [
+        0,
+        1
+      ],
+      "confidence": 0.8,
+      "notes": "Chunk 0 in procurement_sop.txt verified (conf=0.80); Chunk 1 in supplier_terms.txt verified (conf=0.80)"
+    }
+  ],
+  "warnings": [],
+  "overall_coverage": 1.0
+}

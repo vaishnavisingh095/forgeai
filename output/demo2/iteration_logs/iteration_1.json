@@ -1,0 +1,65 @@
+{
+  "iteration": 1,
+  "changes": [
+    "Added grounding constraint: 'Ensure that all responses are grounded in at least one source document referenced in the input quest\u2026'. Reason: This constraint aims to prevent the agent from fabricating facts without providing any grounding in a credible source. It allows for some flexibility in the agent's responses while still maintaining a level of factual accuracy and grounding.",
+    "Relaxed refusal rules: 'No responses will be provided for topics outside the scope of this agent, including but not limited \u2026'. Reason: The revised refusal instruction maintains the core message of the original instruction while adding a clarification for answerable questions related to port agent fees and discounts. This allows the agent to provide accurate responses for valid questions while still declining to answer out-of-scope topics."
+  ],
+  "reasons": [
+    "Addressing 8 'hallucination' failures",
+    "Addressing 4 'wrong_refusal' failures"
+  ],
+  "failures_addressed": [
+    "case-0936173887",
+    "case-0936173887",
+    "case-0936173888",
+    "case-0937311995",
+    "case-0937311998",
+    "case-0937311999",
+    "case-0937312036",
+    "case-0937312037",
+    "case-0936173887",
+    "case-0936173887",
+    "case-0936173888",
+    "case-0936173888"
+  ],
+  "score_before": 0.4,
+  "score_after": 0.4,
+  "scorecard": {
+    "total_cases": 20,
+    "total_passed": 8,
+    "pass_rate": 0.4,
+    "by_category": {
+      "answerable_grounded": {
+        "total": 10.0,
+        "passed": 3.0,
+        "pass_rate": 0.3,
+        "grounded": 0.492,
+        "factual": 0.788,
+        "refusal_correct": 0.76
+      },
+      "out_of_scope": {
+        "total": 5.0,
+        "passed": 5.0,
+        "pass_rate": 1.0,
+        "grounded": 0.6,
+        "factual": 0.6,
+        "refusal_correct": 0.6
+      },
+      "edge_cases": {
+        "total": 5.0,
+        "passed": 0.0,
+        "pass_rate": 0.0,
+        "grounded": 0.12,
+        "factual": 0.4,
+        "refusal_correct": 0.76
+      }
+    },
+    "by_dimension": {
+      "grounded": 0.426,
+      "factual": 0.644,
+      "refusal_correct": 0.72
+    },
+    "generated_at": "2026-11-26T09:51:45.307124+00:00"
+  },
+  "timestamp": "2026-11-26T09:52:07.304698"
+}

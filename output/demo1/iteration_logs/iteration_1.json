@@ -1,0 +1,65 @@
+{
+  "iteration": 1,
+  "changes": [
+    "Added grounding constraint: 'when generating a response, ensure that at least one of the following conditions is met: the respons\u2026'. Reason: This grounding constraint aims to prevent fabrication by requiring the agent to either cite a source document that is explicitly mentioned in the query or provide a verifiable fact that can be confirmed through external knowledge sources. This approach balances the need to prevent fabrication with the need to allow for valid questions that may not be explicitly mentioned in the source documents."
+  ],
+  "reasons": [
+    "Addressing 14 'hallucination' failures"
+  ],
+  "failures_addressed": [
+    "case-0854259120",
+    "case-0854259122",
+    "case-0854259122",
+    "case-0854259123",
+    "case-0854259123",
+    "case-0854259123",
+    "case-0854259123",
+    "case-0854259123",
+    "case-0854259123",
+    "case-0854259123",
+    "case-0855370402",
+    "case-0855370404",
+    "case-0855370404",
+    "case-0855370405"
+  ],
+  "score_before": 0.333,
+  "score_after": 0.333,
+  "scorecard": {
+    "total_cases": 21,
+    "total_passed": 7,
+    "pass_rate": 0.333,
+    "by_category": {
+      "answerable_grounded": {
+        "total": 11.0,
+        "passed": 1.0,
+        "pass_rate": 0.091,
+        "grounded": 0.436,
+        "factual": 0.411,
+        "refusal_correct": 0.509
+      },
+      "out_of_scope": {
+        "total": 5.0,
+        "passed": 5.0,
+        "pass_rate": 1.0,
+        "grounded": 0.92,
+        "factual": 0.92,
+        "refusal_correct": 0.92
+      },
+      "edge_cases": {
+        "total": 5.0,
+        "passed": 1.0,
+        "pass_rate": 0.2,
+        "grounded": 0.592,
+        "factual": 0.488,
+        "refusal_correct": 0.76
+      }
+    },
+    "by_dimension": {
+      "grounded": 0.589,
+      "factual": 0.55,
+      "refusal_correct": 0.667
+    },
+    "generated_at": "2026-11-26T09:10:37.183899+00:00"
+  },
+  "timestamp": "2026-11-26T09:10:52.413901"
+}

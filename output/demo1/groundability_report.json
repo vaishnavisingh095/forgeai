@@ -1,0 +1,39 @@
+{
+  "coverage_map": [
+    {
+      "topic": "leave entitlements",
+      "is_covered": true,
+      "supporting_chunks": [
+        0,
+        2,
+        1
+      ],
+      "confidence": 0.9,
+      "notes": "Chunk 0 in leave_policy.txt verified (conf=0.90); Chunk 2 in leave_policy.txt verified (conf=0.90); Chunk 1 in benefits_guide.txt verified (conf=0.80)"
+    },
+    {
+      "topic": "workplace conduct expectations",
+      "is_covered": true,
+      "supporting_chunks": [
+        0,
+        3,
+        2
+      ],
+      "confidence": 0.9,
+      "notes": "Chunk 0 in code_of_conduct.txt verified (conf=0.90); Chunk 3 in code_of_conduct.txt verified (conf=0.80); Chunk 2 in code_of_conduct.txt verified (conf=0.80)"
+    },
+    {
+      "topic": "employee benefits",
+      "is_covered": true,
+      "supporting_chunks": [
+        0,
+        1,
+        2
+      ],
+      "confidence": 0.9,
+      "notes": "Chunk 0 in benefits_guide.txt verified (conf=0.90); Chunk 1 in benefits_guide.txt verified (conf=0.90); Chunk 2 in benefits_guide.txt verified (conf=0.80)"
+    }
+  ],
+  "warnings": [],
+  "overall_coverage": 1.0
+}
