@@ -12,97 +12,16 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Callable, Awaitable
 
-from pydantic import BaseModel, Field
-
-# ---------------------------------------------------------------------------
-# Shared model imports (with local fallbacks)
-# ---------------------------------------------------------------------------
-try:
-    from forgeai.models import (  # type: ignore[import-untyped]
-        EvalCase,
-        EvalSet,
-        JudgeResult,
-        ScoreCard,
-        AgentDefinition,
-        IterationLog,
-    )
-except ImportError:
-    # TODO: Remove once forgeai.models is available from core-engine worker.
-
-    class EvalCase(BaseModel):  # type: ignore[no-redef]
-        id: str = Field(default_factory=lambda: uuid.uuid4().hex[:12])
-        question: str
-        category: str
-        expected_answer_facts: list[str] = Field(default_factory=list)
-        source_docs: list[str] = Field(default_factory=list)
-        expected_behavior: str = "answer"
-
-    class EvalSet(BaseModel):  # type: ignore[no-redef]
-        cases: list[EvalCase] = Field(default_factory=list)  # type: ignore[valid-type]
-        generated_at: str = ""
-        doc_count: int = 0
-        case_counts_by_category: dict[str, int] = Field(default_factory=dict)
-
-    class JudgeResult(BaseModel):  # type: ignore[no-redef]
-        case_id: str
-        scores: dict[str, float] = Field(default_factory=dict)
-        reasoning: str = ""
-        failure_category: str | None = None
-        passed: bool = False
-
-    class ScoreCard(BaseModel):  # type: ignore[no-redef]
-        total_cases: int = 0
-        total_passed: int = 0
-        pass_rate: float = 0.0
-        by_category: dict[str, dict[str, float]] = Field(default_factory=dict)
-        by_dimension: dict[str, float] = Field(default_factory=dict)
-        generated_at: str = ""
-
-    class AgentDefinition(BaseModel):  # type: ignore[no-redef]
-        """Minimal stand-in for the agent definition."""
-
-        system_prompt: str = ""
-        retrieval_config: dict[str, Any] = Field(default_factory=dict)
-        tool_selection: list[str] = Field(default_factory=list)
-        output_contract: dict[str, Any] = Field(default_factory=dict)
-
-    class IterationLog(BaseModel):  # type: ignore[no-redef]
-        """Log entry for one optimizer iteration."""
-
-        iteration: int
-        changes: list[str] = Field(default_factory=list)
-        reasons: list[str] = Field(default_factory=list)
-        failures_addressed: list[str] = Field(default_factory=list)
-        score_before: float = 0.0
-        score_after: float = 0.0
-        scorecard: ScoreCard | None = None  # type: ignore[valid-type]
-        timestamp: str = Field(
-            default_factory=lambda: datetime.now(timezone.utc).isoformat()
-        )
-
-try:
-    from forgeai.llm import async_llm_call as llm_call, async_llm_json_call as llm_json_call  # type: ignore[import-untyped]
-except ImportError:
-
-    async def llm_call(  # type: ignore[misc]
-        system_prompt: str,
-        user_prompt: str,
-        temperature: float = 0.7,
-        max_tokens: int = 4096,
-    ) -> str:
-        raise NotImplementedError("forgeai.llm not yet available")
-
-    async def llm_json_call(  # type: ignore[misc]
-        system_prompt: str,
-        user_prompt: str,
-        temperature: float = 0.7,
-        max_tokens: int = 4096,
-    ) -> dict[str, Any]:
-        raise NotImplementedError("forgeai.llm not yet available")
-
-
-# Local imports (sibling modules)
-from forgeai.judge import judge_eval_set, build_scorecard  # noqa: E402
+from forgeai.judge import build_scorecard, judge_eval_set
+from forgeai.llm import async_llm_call as llm_call, async_llm_json_call as llm_json_call
+from forgeai.models import (
+    AgentDefinition,
+    EvalCase,
+    EvalSet,
+    IterationLog,
+    JudgeResult,
+    ScoreCard,
+)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
