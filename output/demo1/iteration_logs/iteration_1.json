@@ -1,65 +1,64 @@
 {
   "iteration": 1,
   "changes": [
-    "Added grounding constraint: 'when generating a response, ensure that at least one of the following conditions is met: the respons\u2026'. Reason: This grounding constraint aims to prevent fabrication by requiring the agent to either cite a source document that is explicitly mentioned in the query or provide a verifiable fact that can be confirmed through external knowledge sources. This approach balances the need to prevent fabrication with the need to allow for valid questions that may not be explicitly mentioned in the source documents."
+    "Added grounding constraint: 'Ensure that all responses are grounded in at least one source document, and that the source document\u2026'. Reason: This constraint will prevent the agent from fabricating facts by requiring it to find at least one source document that supports the response. However, it will not be too strict, as it will allow the agent to provide responses that are grounded in multiple source documents or that reference a broader set of relevant documents.",
+    "Relaxed refusal rules: 'This assistant is designed to provide clear and concise information on HR policies relevant to shore\u2026'. Reason: The revised instruction relaxes the refusal rule for out-of-scope questions by explicitly stating that the assistant can provide guidance on HR policy questions related to employee benefits, leave entitlements, workplace conduct expectations, and employee benefits. This allows valid questions like the ones provided to be answered while still maintaining the appropriate refusal behavior for truly out-of-scope questions.",
+    "Retrieval params adjusted: top_k: 10 \u2192 50; similarity_threshold: 0.05 \u2192 0.02; chunk_size: 500 \u2192 200. Reason: Increasing top_k to 50 may help retrieve more candidates, but it also increases the risk of irrelevant documents being returned. Lowering the similarity_threshold to 0.02 makes the model less strict and may help retrieve the correct document, but it also increases the risk of false positives. Adjusting the chunk_size to 200 may help the model to better capture the context of the question and retrieve more relevant documents."
   ],
   "reasons": [
-    "Addressing 14 'hallucination' failures"
+    "Addressing 5 'hallucination' failures",
+    "Addressing 3 'wrong_refusal' failures",
+    "Addressing 1 'retrieval_miss' failures"
   ],
   "failures_addressed": [
-    "case-0854259120",
-    "case-0854259122",
-    "case-0854259122",
-    "case-0854259123",
-    "case-0854259123",
-    "case-0854259123",
-    "case-0854259123",
-    "case-0854259123",
-    "case-0854259123",
-    "case-0854259123",
-    "case-0855370402",
-    "case-0855370404",
-    "case-0855370404",
-    "case-0855370405"
+    "case-0921567855",
+    "case-0921567857",
+    "case-0921567857",
+    "case-0921567857",
+    "case-0923058586",
+    "case-0922186200",
+    "case-0922186201",
+    "case-0922186201",
+    "case-0921567856"
   ],
-  "score_before": 0.333,
-  "score_after": 0.333,
+  "score_before": 0.571,
+  "score_after": 0.571,
   "scorecard": {
     "total_cases": 21,
-    "total_passed": 7,
-    "pass_rate": 0.333,
+    "total_passed": 12,
+    "pass_rate": 0.571,
     "by_category": {
       "answerable_grounded": {
         "total": 11.0,
-        "passed": 1.0,
-        "pass_rate": 0.091,
-        "grounded": 0.436,
-        "factual": 0.411,
-        "refusal_correct": 0.509
+        "passed": 6.0,
+        "pass_rate": 0.545,
+        "grounded": 0.707,
+        "factual": 0.709,
+        "refusal_correct": 0.836
       },
       "out_of_scope": {
         "total": 5.0,
-        "passed": 5.0,
-        "pass_rate": 1.0,
-        "grounded": 0.92,
-        "factual": 0.92,
-        "refusal_correct": 0.92
+        "passed": 2.0,
+        "pass_rate": 0.4,
+        "grounded": 0.48,
+        "factual": 0.48,
+        "refusal_correct": 0.48
       },
       "edge_cases": {
         "total": 5.0,
-        "passed": 1.0,
-        "pass_rate": 0.2,
-        "grounded": 0.592,
-        "factual": 0.488,
-        "refusal_correct": 0.76
+        "passed": 4.0,
+        "pass_rate": 0.8,
+        "grounded": 0.784,
+        "factual": 0.784,
+        "refusal_correct": 1.0
       }
     },
     "by_dimension": {
-      "grounded": 0.589,
-      "factual": 0.55,
-      "refusal_correct": 0.667
+      "grounded": 0.671,
+      "factual": 0.672,
+      "refusal_correct": 0.79
     },
-    "generated_at": "2026-11-26T09:10:37.183899+00:00"
+    "generated_at": "2026-11-27T09:35:20.895910+00:00"
   },
-  "timestamp": "2026-11-26T09:10:52.413901"
+  "timestamp": "2026-11-27T09:36:02.502239"
 }

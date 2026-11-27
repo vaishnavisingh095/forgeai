@@ -4,23 +4,23 @@
     "Stopped: score plateau detected."
   ],
   "reasons": [
-    "Improvement -0.095 < threshold 0.020"
+    "Improvement -0.476 < threshold 0.020"
   ],
   "failures_addressed": [],
-  "score_before": 0.333,
-  "score_after": 0.238,
+  "score_before": 0.571,
+  "score_after": 0.095,
   "scorecard": {
     "total_cases": 21,
-    "total_passed": 5,
-    "pass_rate": 0.238,
+    "total_passed": 2,
+    "pass_rate": 0.095,
     "by_category": {
       "answerable_grounded": {
         "total": 11.0,
-        "passed": 3.0,
-        "pass_rate": 0.273,
-        "grounded": 0.585,
-        "factual": 0.465,
-        "refusal_correct": 0.673
+        "passed": 0.0,
+        "pass_rate": 0.0,
+        "grounded": 0.482,
+        "factual": 0.364,
+        "refusal_correct": 0.836
       },
       "out_of_scope": {
         "total": 5.0,
@@ -34,17 +34,17 @@
         "total": 5.0,
         "passed": 0.0,
         "pass_rate": 0.0,
-        "grounded": 0.4,
-        "factual": 0.28,
-        "refusal_correct": 0.64
+        "grounded": 0.46,
+        "factual": 0.24,
+        "refusal_correct": 1.0
       }
     },
     "by_dimension": {
-      "grounded": 0.459,
-      "factual": 0.368,
-      "refusal_correct": 0.562
+      "grounded": 0.419,
+      "factual": 0.305,
+      "refusal_correct": 0.733
     },
-    "generated_at": "2026-11-26T09:20:57.423591+00:00"
+    "generated_at": "2026-11-27T10:10:37.323180+00:00"
   },
-  "timestamp": "2026-11-26T09:20:57.435139"
+  "timestamp": "2026-11-27T10:10:37.351657"
 }
