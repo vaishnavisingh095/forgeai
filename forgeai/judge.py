@@ -16,68 +16,8 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Callable, Awaitable
 
-from pydantic import BaseModel, Field
-
-# ---------------------------------------------------------------------------
-# Shared model imports (with local fallbacks)
-# ---------------------------------------------------------------------------
-try:
-    from forgeai.models import (  # type: ignore[import-untyped]
-        EvalCase,
-        JudgeResult,
-        ScoreCard,
-    )
-except ImportError:
-    # TODO: Remove once forgeai.models is available from core-engine worker.
-
-    class EvalCase(BaseModel):  # type: ignore[no-redef]
-        id: str = Field(default_factory=lambda: uuid.uuid4().hex[:12])
-        question: str
-        category: str
-        expected_answer_facts: list[str] = Field(default_factory=list)
-        source_docs: list[str] = Field(default_factory=list)
-        expected_behavior: str = "answer"
-
-    class JudgeResult(BaseModel):  # type: ignore[no-redef]
-        """Scoring result for a single eval case."""
-
-        case_id: str
-        scores: dict[str, float] = Field(default_factory=dict)
-        reasoning: str = ""
-        failure_category: str | None = None
-        passed: bool = False
-
-    class ScoreCard(BaseModel):  # type: ignore[no-redef]
-        """Aggregate evaluation results."""
-
-        total_cases: int = 0
-        total_passed: int = 0
-        pass_rate: float = 0.0
-        by_category: dict[str, dict[str, float]] = Field(default_factory=dict)
-        by_dimension: dict[str, float] = Field(default_factory=dict)
-        generated_at: str = Field(
-            default_factory=lambda: datetime.now(timezone.utc).isoformat()
-        )
-
-try:
-    from forgeai.llm import async_llm_call as llm_call, async_llm_json_call as llm_json_call  # type: ignore[import-untyped]
-except ImportError:
-
-    async def llm_call(  # type: ignore[misc]
-        system_prompt: str,
-        user_prompt: str,
-        temperature: float = 0.0,
-        max_tokens: int = 4096,
-    ) -> str:
-        raise NotImplementedError("forgeai.llm not yet available")
-
-    async def llm_json_call(  # type: ignore[misc]
-        system_prompt: str,
-        user_prompt: str,
-        temperature: float = 0.0,
-        max_tokens: int = 4096,
-    ) -> dict[str, Any]:
-        raise NotImplementedError("forgeai.llm not yet available")
+from forgeai.llm import async_llm_call as llm_call, async_llm_json_call as llm_json_call
+from forgeai.models import EvalCase, JudgeResult, ScoreCard
 
 
 # ═══════════════════════════════════════════════════════════════════════════
