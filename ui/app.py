@@ -252,6 +252,16 @@ def _load_json(path: Path) -> dict | None:
     return None
 
 
+def _nav_to_report(run_dir: str) -> None:
+    st.session_state["report_run_choice"] = run_dir
+    st.session_state["nav_page"] = "📊  View Reports"
+
+
+def _nav_to_chat(preset_label: str) -> None:
+    st.session_state["chat_preset"] = preset_label
+    st.session_state["nav_page"] = "💬  Chat with Agent"
+
+
 def _run_pipeline_ui(brief: str, doc_folder: str, output_dir: str, max_iters: int) -> None:
     from forgeai.factory import run_factory
 
@@ -433,15 +443,21 @@ if page == "🏠  Home":
                 )
                 b1, b2 = st.columns(2)
                 with b1:
-                    if st.button("📊 Results", key="btn_demo1_rep", use_container_width=True):
-                        st.session_state["report_run_choice"] = "output/demo1"
-                        st.session_state["nav_page"] = "📊  View Reports"
-                        st.rerun()
+                    st.button(
+                        "📊 Results",
+                        key="btn_demo1_rep",
+                        use_container_width=True,
+                        on_click=_nav_to_report,
+                        args=("output/demo1",),
+                    )
                 with b2:
-                    if st.button("💬 Chat", key="btn_demo1_chat", use_container_width=True):
-                        st.session_state["chat_preset"] = "Demo 1 — HR Policy Assistant"
-                        st.session_state["nav_page"] = "💬  Chat with Agent"
-                        st.rerun()
+                    st.button(
+                        "💬 Chat",
+                        key="btn_demo1_chat",
+                        use_container_width=True,
+                        on_click=_nav_to_chat,
+                        args=("Demo 1 — HR Policy Assistant",),
+                    )
 
             with d2:
                 img2 = f'<img src="data:image/jpeg;base64,{SHIP_B64}" style="width:76px; height:64px; object-fit:cover; border-radius:10px;" />' if SHIP_B64 else ""
@@ -461,15 +477,21 @@ if page == "🏠  Home":
                 )
                 b3, b4 = st.columns(2)
                 with b3:
-                    if st.button("📊 Results", key="btn_demo2_rep", use_container_width=True):
-                        st.session_state["report_run_choice"] = "output/demo2"
-                        st.session_state["nav_page"] = "📊  View Reports"
-                        st.rerun()
+                    st.button(
+                        "📊 Results",
+                        key="btn_demo2_rep",
+                        use_container_width=True,
+                        on_click=_nav_to_report,
+                        args=("output/demo2",),
+                    )
                 with b4:
-                    if st.button("💬 Chat", key="btn_demo2_chat", use_container_width=True):
-                        st.session_state["chat_preset"] = "Demo 2 — Ship-Spares Procurement Assistant"
-                        st.session_state["nav_page"] = "💬  Chat with Agent"
-                        st.rerun()
+                    st.button(
+                        "💬 Chat",
+                        key="btn_demo2_chat",
+                        use_container_width=True,
+                        on_click=_nav_to_chat,
+                        args=("Demo 2 — Ship-Spares Procurement Assistant",),
+                    )
 
     with col_ready:
         thumbs_html = (
