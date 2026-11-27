@@ -87,8 +87,10 @@ class AgentRunner:
         if context_block:
             system_prompt += (
                 "\n\n## Retrieved Context\n"
-                "Use the following document excerpts to answer. "
-                "Cite the source document when using information from a chunk.\n\n"
+                "Use ONLY the following document excerpts to answer. "
+                "ALWAYS cite the exact source filename in square brackets (e.g. [leave_policy.txt], [supplier_terms.txt]) "
+                "for every fact you state. If the excerpts do not contain the answer or the question is out of scope, "
+                "politely refuse and state what is missing.\n\n"
                 + context_block
             )
         if tool_block:

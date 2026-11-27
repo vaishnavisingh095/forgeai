@@ -361,12 +361,19 @@ def generate_system_prompt(
     )
 
     try:
-        return llm_call(
+        prompt = llm_call(
             _SYSTEM_PROMPT_GENERATOR_SYSTEM,
             user_prompt,
             temperature=0.4,
             max_tokens=2048,
         )
+        if output_contract.citation_required and "square brackets" not in prompt.lower():
+            prompt += (
+                "\n\n## Citation & Grounding Rule\n"
+                "- Always cite the exact source filename in square brackets (e.g., `[filename.txt]`) when stating facts.\n"
+                "- Never fabricate facts not present in the retrieved context; politely refuse out-of-scope requests."
+            )
+        return prompt
     except Exception as exc:
         console.print(f"[red]System prompt generation failed: {exc}[/]")
         # Fallback: a reasonable generic prompt

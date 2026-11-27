@@ -431,9 +431,17 @@ if page == "🏠  Home":
                     """,
                     unsafe_allow_html=True,
                 )
-                if st.button("Run Demo 1 →", key="btn_demo1", use_container_width=True):
-                    brief1 = Path("demos/demo1/brief.txt").read_text(encoding="utf-8").strip()
-                    _run_pipeline_ui(brief1, "demos/demo1/docs", "output/demo1", max_iters=2)
+                b1, b2 = st.columns(2)
+                with b1:
+                    if st.button("📊 Results", key="btn_demo1_rep", use_container_width=True):
+                        st.session_state["report_run_choice"] = "output/demo1"
+                        st.session_state["nav_page"] = "📊  View Reports"
+                        st.rerun()
+                with b2:
+                    if st.button("💬 Chat", key="btn_demo1_chat", use_container_width=True):
+                        st.session_state["chat_preset"] = "Demo 1 — HR Policy Assistant"
+                        st.session_state["nav_page"] = "💬  Chat with Agent"
+                        st.rerun()
 
             with d2:
                 img2 = f'<img src="data:image/jpeg;base64,{SHIP_B64}" style="width:76px; height:64px; object-fit:cover; border-radius:10px;" />' if SHIP_B64 else ""
@@ -451,9 +459,17 @@ if page == "🏠  Home":
                     """,
                     unsafe_allow_html=True,
                 )
-                if st.button("Run Demo 2 →", key="btn_demo2", use_container_width=True):
-                    brief2 = Path("demos/demo2/brief.txt").read_text(encoding="utf-8").strip()
-                    _run_pipeline_ui(brief2, "demos/demo2/docs", "output/demo2", max_iters=2)
+                b3, b4 = st.columns(2)
+                with b3:
+                    if st.button("📊 Results", key="btn_demo2_rep", use_container_width=True):
+                        st.session_state["report_run_choice"] = "output/demo2"
+                        st.session_state["nav_page"] = "📊  View Reports"
+                        st.rerun()
+                with b4:
+                    if st.button("💬 Chat", key="btn_demo2_chat", use_container_width=True):
+                        st.session_state["chat_preset"] = "Demo 2 — Ship-Spares Procurement Assistant"
+                        st.session_state["nav_page"] = "💬  Chat with Agent"
+                        st.rerun()
 
     with col_ready:
         thumbs_html = (
@@ -534,6 +550,7 @@ elif page == "💬  Chat with Agent":
             "Select Agent",
             ["Demo 1 — HR Policy Assistant", "Demo 2 — Ship-Spares Procurement Assistant", "Custom Path"],
             horizontal=True,
+            key="chat_preset",
         )
         if preset.startswith("Demo 1"):
             agent_path, chat_docs = "output/demo1/agent_definition.json", "demos/demo1/docs"
@@ -598,6 +615,7 @@ elif page == "📊  View Reports":
     run_choice = st.selectbox(
         "Select Run",
         ["output/demo1", "output/demo2", "output/custom_quickstart", "output/custom_upload"],
+        key="report_run_choice",
     )
     out_path = Path(run_choice)
 

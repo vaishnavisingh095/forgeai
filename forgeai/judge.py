@@ -182,11 +182,12 @@ Respond in JSON:
 # Deterministic checks (no LLM needed)
 # ═══════════════════════════════════════════════════════════════════════════
 
-# Citation patterns: [Source: ...], (Source: ...), [doc_name], etc.
+# Citation patterns: [Source: ...], (Source: ...), [doc_name.txt], etc.
 _CITATION_PATTERN = re.compile(
     r"\[(?:source|ref|from|doc)[:\s].*?\]"
     r"|\((?:source|ref|from|doc)[:\s].*?\)"
-    r"|\bsource:\s*\S+",
+    r"|\bsource:\s*\S+"
+    r"|[\[\(]?[\w\-]+\.(?:txt|pdf|csv|md)[\]\)]?",
     re.IGNORECASE,
 )
 
