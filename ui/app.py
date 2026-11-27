@@ -100,22 +100,29 @@ section[data-testid="stSidebar"] * {
 section[data-testid="stSidebar"] div[role="radiogroup"] {
     gap: 0.3rem;
 }
-section[data-testid="stSidebar"] div[role="radiogroup"] label {
+section[data-testid="stSidebar"] div[role="radiogroup"] label,
+section[data-testid="stSidebar"] label[data-baseweb="radio"] {
     background: transparent;
     border-radius: 10px;
-    padding: 0.55rem 0.9rem;
+    padding: 0.58rem 0.95rem;
+    width: 100% !important;
     transition: all 0.15s ease;
     cursor: pointer;
 }
-section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover,
+section[data-testid="stSidebar"] label[data-baseweb="radio"]:hover {
     background: rgba(59, 130, 246, 0.18);
 }
-section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
-    background: linear-gradient(90deg, #2563EB 0%, #3B82F6 100%);
+section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked),
+section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) {
+    background: linear-gradient(90deg, #2563EB 0%, #3B82F6 100%) !important;
     box-shadow: 0 4px 14px rgba(37, 99, 235, 0.42);
 }
+section[data-testid="stSidebar"] label[data-baseweb="radio"] > div:first-child,
 section[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
     display: none !important;
+    width: 0 !important;
+    margin: 0 !important;
 }
 
 /* Native st.container(border=True) -> Crisp White Cards */
@@ -273,15 +280,11 @@ if "nav_page" not in st.session_state:
 
 with st.sidebar:
     st.markdown(
-        f"""
-        <div style="text-align:center; padding: 0.4rem 0 1.1rem 0;">
-            {FACTORY_LOGO_SVG}
-            <div style="font-size:1.55rem; font-weight:800; letter-spacing:-0.02em; margin-top:0.15rem;">ForgeAI</div>
-            <div style="font-size:0.82rem; color:#94A3B8 !important; line-height:1.35;">
-                The Agent That<br/>Builds Agents
-            </div>
-        </div>
-        """,
+        f'<div style="text-align:center; padding: 0.3rem 0 1.1rem 0;">'
+        f'{FACTORY_LOGO_SVG}'
+        f'<div style="font-size:1.65rem; font-weight:800; letter-spacing:-0.02em; color:#FFFFFF !important; margin-top:0.2rem;">ForgeAI</div>'
+        f'<div style="font-size:0.84rem; color:#94A3B8 !important; line-height:1.35;">The Agent That<br/>Builds Agents</div>'
+        f'</div>',
         unsafe_allow_html=True,
     )
 
