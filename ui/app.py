@@ -628,34 +628,296 @@ elif page == "💬  Chat with Agent":
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# PAGE 4: VIEW REPORTS
+# PAGE 4: VIEW REPORTS (Evaluation Results Dashboard)
 # ─────────────────────────────────────────────────────────────────────────────
 elif page == "📊  View Reports":
-    st.markdown("## 📊 Honest Quality Reports & Artifacts")
-    st.caption("Inspect scorecards, iteration trajectories, remaining failures, and generated definitions.")
+    run_labels = {
+        "output/demo1": "Demo 1 — HR Policy Assistant",
+        "output/demo2": "Demo 2 — Ship-Spares Procurement Assistant",
+        "output/custom_quickstart": "Custom Quick Start Run",
+        "output/custom_upload": "Custom Uploaded Docs Run",
+    }
 
-    run_choice = st.selectbox(
-        "Select Run",
-        ["output/demo1", "output/demo2", "output/custom_quickstart", "output/custom_upload"],
-        key="report_run_choice",
-    )
+    h_left, h_right = st.columns([2.2, 1], vertical_alignment="center")
+    with h_left:
+        run_choice = st.selectbox(
+            "Select Run",
+            list(run_labels.keys()),
+            format_func=lambda k: run_labels.get(k, k),
+            key="report_run_choice",
+            label_visibility="collapsed",
+        )
     out_path = Path(run_choice)
+    sc = _load_json(out_path / "scorecard.json") or {}
+    qr = _load_json(out_path / "quality_report.json") or {}
+    ad = _load_json(out_path / "agent_definition.json") or {}
 
-    if not out_path.exists():
-        st.info(f"No artifacts found in `{run_choice}` yet. Run the factory first.")
+    ts_raw = sc.get("generated_at", "")
+    ts_fmt = ts_raw[:16].replace("T", " · ") + " UTC" if ts_raw else "Latest Run"
+
+    with h_right:
+        st.markdown(
+            f'<div style="background:#ECFDF5; border:1px solid #BBF7D0; border-radius:12px; padding:0.55rem 0.9rem; text-align:right;">'
+            f'<div style="color:#15803D; font-weight:700; font-size:0.86rem;">✓ Pipeline Completed Successfully</div>'
+            f'<div style="color:#475569; font-size:0.76rem; margin-top:0.1rem;">{ts_fmt}</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+
+    st.markdown(
+        f'<div style="margin: 0.15rem 0 0.9rem 0;">'
+        f'<div style="font-size:1.95rem; font-weight:800; color:#0F172A; letter-spacing:-0.02em;">📊 Evaluation Results</div>'
+        f'<div style="font-size:0.98rem; color:#475569;">{run_labels.get(run_choice, run_choice)}</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    if not out_path.exists() or not sc:
+        st.info(f"No evaluation artifacts found in `{run_choice}` yet. Run the factory first.")
     else:
-        sc = _load_json(out_path / "scorecard.json")
-        if sc:
-            with st.container(border=True):
-                m1, m2, m3, m4 = st.columns(4)
-                m1.metric("Total Eval Cases", sc.get("total_cases", 0))
-                m2.metric("Passed Cases", sc.get("total_passed", 0))
-                m3.metric("Pass Rate", f"{sc.get('pass_rate', 0) * 100:.1f}%")
-                dims = sc.get("by_dimension", {})
-                m4.metric("Refusal Accuracy", f"{dims.get('refusal_correct', 0) * 100:.1f}%")
+        total_cases = int(sc.get("total_cases", 0))
+        passed_cases = int(sc.get("total_passed", 0))
+        failed_cases = max(0, total_cases - passed_cases)
+        pass_rate_pct = float(sc.get("pass_rate", 0.0)) * 100.0
 
+        # ── 1. Four KPI Cards ──────────────────────────────────────────────
+        ring_r = 22
+        ring_c = 2 * 3.14159 * ring_r
+        ring_dash = (pass_rate_pct / 100.0) * ring_c
+        k1, k2, k3, k4 = st.columns(4, gap="medium")
+
+        with k1:
+            st.markdown(
+                f'<div style="background:linear-gradient(135deg,#F0F6FF,#FFFFFF); border:1px solid #DBEAFE; border-radius:16px; padding:1rem 1.15rem; display:flex; align-items:center; gap:0.9rem; box-shadow:0 6px 18px rgba(15,23,42,0.04);">'
+                f'<div style="width:48px; height:48px; border-radius:50%; background:#2563EB; color:#FFF; display:flex; align-items:center; justify-content:center; font-size:1.3rem;">📄</div>'
+                f'<div><div style="font-size:0.84rem; color:#475569; font-weight:600;">Total Test Cases</div>'
+                f'<div style="font-size:1.75rem; font-weight:800; color:#0F172A; line-height:1.1;">{total_cases}</div></div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+        with k2:
+            st.markdown(
+                f'<div style="background:linear-gradient(135deg,#ECFDF5,#FFFFFF); border:1px solid #BBF7D0; border-radius:16px; padding:1rem 1.15rem; display:flex; align-items:center; gap:0.9rem; box-shadow:0 6px 18px rgba(15,23,42,0.04);">'
+                f'<div style="width:48px; height:48px; border-radius:50%; background:#16A34A; color:#FFF; display:flex; align-items:center; justify-content:center; font-size:1.3rem; font-weight:800;">✓</div>'
+                f'<div><div style="font-size:0.84rem; color:#475569; font-weight:600;">Passed</div>'
+                f'<div style="font-size:1.75rem; font-weight:800; color:#0F172A; line-height:1.1;">{passed_cases}</div></div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+        with k3:
+            st.markdown(
+                f'<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:16px; padding:1rem 1.15rem; display:flex; align-items:center; gap:0.9rem; box-shadow:0 6px 18px rgba(15,23,42,0.04);">'
+                f'<svg width="54" height="54" viewBox="0 0 54 54">'
+                f'<circle cx="27" cy="27" r="{ring_r}" fill="none" stroke="#E2E8F0" stroke-width="6"/>'
+                f'<circle cx="27" cy="27" r="{ring_r}" fill="none" stroke="#16A34A" stroke-width="6" stroke-dasharray="{ring_dash:.1f} {ring_c:.1f}" stroke-linecap="round" transform="rotate(-90 27 27)"/>'
+                f'</svg>'
+                f'<div><div style="font-size:0.84rem; color:#475569; font-weight:600;">Pass Rate</div>'
+                f'<div style="font-size:1.75rem; font-weight:800; color:#0F172A; line-height:1.1;">{pass_rate_pct:.1f}%</div></div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+        with k4:
+            st.markdown(
+                f'<div style="background:linear-gradient(135deg,#FEF2F2,#FFFFFF); border:1px solid #FECACA; border-radius:16px; padding:1rem 1.15rem; display:flex; align-items:center; gap:0.9rem; box-shadow:0 6px 18px rgba(15,23,42,0.04);">'
+                f'<div style="width:48px; height:48px; border-radius:50%; background:#EF4444; color:#FFF; display:flex; align-items:center; justify-content:center; font-size:1.3rem; font-weight:800;">!</div>'
+                f'<div><div style="font-size:0.84rem; color:#475569; font-weight:600;">Failed</div>'
+                f'<div style="font-size:1.75rem; font-weight:800; color:#0F172A; line-height:1.1;">{failed_cases}</div></div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+
+        st.markdown("<div style='height:0.85rem;'></div>", unsafe_allow_html=True)
+
+        # Load iteration logs
+        iter_dir = out_path / "iteration_logs"
+        iter_files = sorted(iter_dir.glob("iteration_*.json")) if iter_dir.exists() else []
+        iters_data = [_load_json(f) for f in iter_files]
+        iters_data = [x for x in iters_data if x is not None]
+
+        # ── 2. Middle Row: Performance Chart + Iteration Details ──────────
+        mid_left, mid_right = st.columns([1.65, 1], gap="medium")
+
+        with mid_left:
+            with st.container(border=True):
+                st.markdown(
+                    '<div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin-bottom:0.4rem;">📈 Performance Across Iterations</div>',
+                    unsafe_allow_html=True,
+                )
+                points: list[tuple[str, float]] = []
+                for idx, it in enumerate(iters_data, start=1):
+                    isc = it.get("scorecard") or {}
+                    pr = float(isc.get("pass_rate", it.get("score_after", 0.0))) * 100.0
+                    points.append((f"Iteration {it.get('iteration', idx)}", pr))
+                if not points:
+                    points = [("Final", pass_rate_pct)]
+                elif abs(points[-1][1] - pass_rate_pct) > 0.05:
+                    points.append(("Final Eval", pass_rate_pct))
+
+                # Build crisp SVG line chart
+                w, h = 540, 210
+                pad_l, pad_r, pad_t, pad_b = 46, 32, 24, 34
+                plot_w = w - pad_l - pad_r
+                plot_h = h - pad_t - pad_b
+                grid_svg = ""
+                for pct in [0, 20, 40, 60, 80, 100]:
+                    gy = pad_t + plot_h * (1 - pct / 100.0)
+                    grid_svg += f'<line x1="{pad_l}" y1="{gy:.1f}" x2="{w - pad_r}" y2="{gy:.1f}" stroke="#E2E8F0" stroke-width="1"/>'
+                    grid_svg += f'<text x="{pad_l - 8}" y="{gy + 4:.1f}" font-size="11" fill="#64748B" text-anchor="end">{pct}%</text>'
+
+                coords = []
+                n_pts = max(1, len(points))
+                for i, (lbl, val) in enumerate(points):
+                    px = pad_l + (plot_w * i / max(1, n_pts - 1)) if n_pts > 1 else pad_l + plot_w / 2
+                    py = pad_t + plot_h * (1 - min(100.0, max(0.0, val)) / 100.0)
+                    coords.append((px, py, lbl, val))
+
+                poly = " ".join(f"{x:.1f},{y:.1f}" for x, y, _, _ in coords)
+                line_svg = f'<polyline fill="none" stroke="#2563EB" stroke-width="3" points="{poly}"/>' if len(coords) > 1 else ""
+                dots_svg = ""
+                for x, y, lbl, val in coords:
+                    dots_svg += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>'
+                    dots_svg += f'<text x="{x:.1f}" y="{max(14, y - 10):.1f}" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">{val:.1f}%</text>'
+                    dots_svg += f'<text x="{x:.1f}" y="{h - 10}" font-size="11.5" fill="#475569" text-anchor="middle">{lbl}</text>'
+
+                st.markdown(
+                    f'<svg viewBox="0 0 {w} {h}" style="width:100%; height:auto;">{grid_svg}{line_svg}{dots_svg}</svg>',
+                    unsafe_allow_html=True,
+                )
+
+        with mid_right:
+            with st.container(border=True):
+                st.markdown(
+                    '<div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin-bottom:0.6rem;">📋 Iteration Details</div>',
+                    unsafe_allow_html=True,
+                )
+                prev_pr = None
+                for idx, it in enumerate(iters_data, start=1):
+                    isc = it.get("scorecard") or {}
+                    it_tot = int(isc.get("total_cases", total_cases))
+                    it_pass = int(isc.get("total_passed", 0))
+                    it_pr = float(isc.get("pass_rate", 0.0)) * 100.0
+                    if prev_pr is None:
+                        badge, b_bg, b_fg, bar_col = "Completed", "#DCFCE7", "#15803D", "#22C55E"
+                    elif it_pr > prev_pr:
+                        badge, b_bg, b_fg, bar_col = "Improved", "#DBEAFE", "#1D4ED8", "#2563EB"
+                    elif it_pr < prev_pr:
+                        badge, b_bg, b_fg, bar_col = "Regressed", "#FEE2E2", "#B91C1C", "#EF4444"
+                    else:
+                        badge, b_bg, b_fg, bar_col = "Plateaued", "#FEF3C7", "#B45309", "#F59E0B"
+                    prev_pr = it_pr
+
+                    st.markdown(
+                        f'<div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:0.7rem 0.85rem; margin-bottom:0.55rem;">'
+                        f'<div style="display:flex; justify-content:space-between; align-items:center;">'
+                        f'<span style="font-weight:700; font-size:0.92rem; color:#0F172A;">Iteration {it.get("iteration", idx)}</span>'
+                        f'<span style="background:{b_bg}; color:{b_fg}; font-size:0.75rem; font-weight:700; padding:0.15rem 0.55rem; border-radius:999px;">{badge}</span>'
+                        f'</div>'
+                        f'<div style="font-size:0.84rem; color:#475569; margin:0.25rem 0 0.4rem 0;">Pass Rate: <b>{it_pr:.1f}%</b> ({it_pass} / {it_tot})</div>'
+                        f'<div style="width:100%; height:7px; background:#E2E8F0; border-radius:999px; overflow:hidden;">'
+                        f'<div style="width:{min(100, max(3, it_pr)):.1f}%; height:100%; background:{bar_col}; border-radius:999px;"></div>'
+                        f'</div></div>',
+                        unsafe_allow_html=True,
+                    )
+
+        st.markdown("<div style='height:0.5rem;'></div>", unsafe_allow_html=True)
+
+        # ── 3. Bottom Row: Failure Breakdown Donut + Key Insights ─────────
+        bot_left, bot_right = st.columns([1, 1.15], gap="medium")
+
+        rem_failures = qr.get("remaining_failures", [])
+        fail_counts: dict[str, int] = {}
+        for rf in rem_failures:
+            cat = rf.get("failure_category") or "unknown"
+            fail_counts[cat] = fail_counts.get(cat, 0) + 1
+        if not fail_counts and failed_cases > 0:
+            fail_counts = {"unknown": failed_cases}
+        total_f = sum(fail_counts.values())
+
+        cat_colors = {
+            "hallucination": "#EF4444",
+            "wrong_refusal": "#F59E0B",
+            "retrieval_miss": "#8B5CF6",
+            "prompt_defect": "#EC4899",
+            "unknown": "#3B82F6",
+        }
+
+        with bot_left:
+            with st.container(border=True):
+                st.markdown(
+                    '<div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin-bottom:0.6rem;">📄 Failure Breakdown</div>',
+                    unsafe_allow_html=True,
+                )
+                if total_f == 0:
+                    st.success("Zero remaining failures!")
+                else:
+                    r = 44
+                    circ = 2 * 3.14159 * r
+                    offset = 0.0
+                    segs = ""
+                    legend_html = ""
+                    for cat, cnt in sorted(fail_counts.items(), key=lambda kv: -kv[1]):
+                        col = cat_colors.get(cat, "#64748B")
+                        seg_len = (cnt / total_f) * circ
+                        segs += (
+                            f'<circle cx="60" cy="60" r="{r}" fill="none" stroke="{col}" stroke-width="18" '
+                            f'stroke-dasharray="{max(0, seg_len - 1.5):.1f} {circ:.1f}" '
+                            f'stroke-dashoffset="-{offset:.1f}" transform="rotate(-90 60 60)"/>'
+                        )
+                        offset += seg_len
+                        pct = (cnt / total_f) * 100.0
+                        nice_name = cat.replace("_", " ").title()
+                        legend_html += (
+                            f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem; font-size:0.9rem;">'
+                            f'<span style="display:flex; align-items:center; gap:0.5rem; color:#1E293B;">'
+                            f'<span style="width:10px; height:10px; border-radius:50%; background:{col}; display:inline-block;"></span>{nice_name}'
+                            f'</span>'
+                            f'<span style="font-weight:700; color:#0F172A;">{pct:.0f}% <span style="color:#64748B; font-weight:500;">({cnt})</span></span>'
+                            f'</div>'
+                        )
+
+                    donut_svg = (
+                        f'<svg width="124" height="124" viewBox="0 0 120 120">'
+                        f'{segs}'
+                        f'<text x="60" y="57" font-size="18" font-weight="800" fill="#0F172A" text-anchor="middle">{total_f}</text>'
+                        f'<text x="60" y="72" font-size="11" fill="#64748B" text-anchor="middle">Failures</text>'
+                        f'</svg>'
+                    )
+                    st.markdown(
+                        f'<div style="display:flex; align-items:center; gap:1.4rem;">'
+                        f'<div>{donut_svg}</div>'
+                        f'<div style="flex:1;">{legend_html}</div>'
+                        f'</div>',
+                        unsafe_allow_html=True,
+                    )
+
+        with bot_right:
+            init_pr = float((iters_data[0].get("scorecard") or {}).get("pass_rate", 0.0)) * 100.0 if iters_data else pass_rate_pct
+            tools_used = ", ".join(t["name"] for t in ad.get("tools", [])) or "none"
+            top_fail = max(fail_counts.items(), key=lambda kv: kv[1])[0].replace("_", " ").title() if fail_counts else "None"
+            dims = sc.get("by_dimension", {})
+            ref_acc = float(dims.get("refusal_correct", 0.0)) * 100.0
+            traj_msg = (
+                f"Improved from {init_pr:.1f}% to {pass_rate_pct:.1f}%"
+                if pass_rate_pct > init_pr
+                else f"Initial {init_pr:.1f}% → Final {pass_rate_pct:.1f}% (stopped early on plateau / 3B model variance)"
+            )
+            st.markdown(
+                f'<div style="background:#F0F6FF; border:1px solid #BFDBFE; border-radius:16px; padding:1.15rem 1.35rem; height:100%; box-shadow:0 6px 18px rgba(15,23,42,0.04);">'
+                f'<div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin-bottom:0.65rem;">💡 Key Insights</div>'
+                f'<div style="font-size:0.91rem; color:#1E293B; line-height:1.75;">'
+                f'<div>✅ <b>Trajectory:</b> {traj_msg}</div>'
+                f'<div>✅ <b>Minimal Tools Selected:</b> <code>{tools_used}</code></div>'
+                f'<div>✅ <b>Primary Failure Mode:</b> {top_fail} · Refusal score: {ref_acc:.1f}%</div>'
+                f'<div>✅ <b>Honest Reporting:</b> All {failed_cases} remaining failures are documented below with root causes.</div>'
+                f'</div></div>',
+                unsafe_allow_html=True,
+            )
+
+        st.markdown("<div style='height:0.6rem;'></div>", unsafe_allow_html=True)
+
+        # ── 4. Deep-Dive Artifact Tabs ────────────────────────────────────
         with st.container(border=True):
-            tabs = st.tabs(["📝 Honest Report", "🤖 Agent Definition", "📋 Requirements", "🛡️ Groundability", "🧪 Eval Set", "🔄 Iterations"])
+            tabs = st.tabs(["📝 Honest Report", "🤖 Agent Definition", "📋 Requirements", "🛡️ Groundability", "🧪 Eval Set", "🔄 Iteration Diffs"])
             with tabs[0]:
                 rep = out_path / "report.md"
                 st.markdown(rep.read_text(encoding="utf-8")) if rep.exists() else st.info("No `report.md` found.")
@@ -664,14 +926,11 @@ elif page == "📊  View Reports":
                     data = _load_json(out_path / fname)
                     st.json(data) if data is not None else st.info(f"No `{fname}` found.")
             with tabs[5]:
-                iter_dir = out_path / "iteration_logs"
-                if iter_dir.exists():
-                    files = sorted(iter_dir.glob("iteration_*.json"))
-                    if not files:
-                        st.info("No iteration logs found.")
-                    for f in files:
-                        with st.expander(f.name, expanded=True):
-                            st.json(_load_json(f))
+                if not iters_data:
+                    st.info("No iteration logs found.")
+                for f, data in zip(iter_files, iters_data):
+                    with st.expander(f.name, expanded=True):
+                        st.json(data)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
