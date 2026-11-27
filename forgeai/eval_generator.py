@@ -14,66 +14,8 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel, Field
-
-# ---------------------------------------------------------------------------
-# Try importing shared models; fall back to local definitions.
-# ---------------------------------------------------------------------------
-try:
-    from forgeai.models import (  # type: ignore[import-untyped]
-        EvalCase,
-        EvalSet,
-    )
-except ImportError:
-    # TODO: Remove once forgeai.models is available from core-engine worker.
-
-    class ExpectedBehavior(str, Enum):
-        """What the agent should do for a given eval case."""
-
-        ANSWER = "answer"
-        REFUSE = "refuse"
-        CLARIFY = "clarify"
-
-    class EvalCase(BaseModel):  # type: ignore[no-redef]
-        """A single evaluation test case."""
-
-        id: str = Field(default_factory=lambda: uuid.uuid4().hex[:12])
-        question: str
-        category: str  # answerable_grounded | out_of_scope | edge_cases
-        expected_answer_facts: list[str] = Field(default_factory=list)
-        source_docs: list[str] = Field(default_factory=list)
-        expected_behavior: str = "answer"  # answer | refuse | clarify
-
-    class EvalSet(BaseModel):  # type: ignore[no-redef]
-        """Collection of eval cases with metadata."""
-
-        cases: list[EvalCase] = Field(default_factory=list)  # type: ignore[valid-type]
-        generated_at: str = Field(
-            default_factory=lambda: datetime.now(timezone.utc).isoformat()
-        )
-        doc_count: int = 0
-        case_counts_by_category: dict[str, int] = Field(default_factory=dict)
-
-try:
-    from forgeai.llm import async_llm_call as llm_call, async_llm_json_call as llm_json_call  # type: ignore[import-untyped]
-except ImportError:
-    # TODO: Remove stubs once forgeai.llm is available.
-
-    async def llm_call(  # type: ignore[misc]
-        system_prompt: str,
-        user_prompt: str,
-        temperature: float = 0.7,
-        max_tokens: int = 4096,
-    ) -> str:
-        raise NotImplementedError("forgeai.llm not yet available")
-
-    async def llm_json_call(  # type: ignore[misc]
-        system_prompt: str,
-        user_prompt: str,
-        temperature: float = 0.7,
-        max_tokens: int = 4096,
-    ) -> dict[str, Any]:
-        raise NotImplementedError("forgeai.llm not yet available")
+from forgeai.llm import async_llm_call as llm_call, async_llm_json_call as llm_json_call
+from forgeai.models import EvalCase, EvalSet
 
 
 # ═══════════════════════════════════════════════════════════════════════════
