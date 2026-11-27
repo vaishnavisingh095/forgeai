@@ -14,60 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel, Field
-
-# ---------------------------------------------------------------------------
-# Shared model imports (with local fallbacks)
-# ---------------------------------------------------------------------------
-try:
-    from forgeai.models import (  # type: ignore[import-untyped]
-        ScoreCard,
-        IterationLog,
-        JudgeResult,
-        QualityReport,
-    )
-except ImportError:
-    # TODO: Remove once forgeai.models is available from core-engine worker.
-
-    class JudgeResult(BaseModel):  # type: ignore[no-redef]
-        case_id: str
-        scores: dict[str, float] = Field(default_factory=dict)
-        reasoning: str = ""
-        failure_category: str | None = None
-        passed: bool = False
-
-    class ScoreCard(BaseModel):  # type: ignore[no-redef]
-        total_cases: int = 0
-        total_passed: int = 0
-        pass_rate: float = 0.0
-        by_category: dict[str, dict[str, float]] = Field(default_factory=dict)
-        by_dimension: dict[str, float] = Field(default_factory=dict)
-        generated_at: str = ""
-
-    class IterationLog(BaseModel):  # type: ignore[no-redef]
-        iteration: int
-        changes: list[str] = Field(default_factory=list)
-        reasons: list[str] = Field(default_factory=list)
-        failures_addressed: list[str] = Field(default_factory=list)
-        score_before: float = 0.0
-        score_after: float = 0.0
-        scorecard: ScoreCard | None = None  # type: ignore[valid-type]
-        timestamp: str = Field(
-            default_factory=lambda: datetime.now(timezone.utc).isoformat()
-        )
-
-    class QualityReport(BaseModel):  # type: ignore[no-redef]
-        """Complete quality report for an agent."""
-
-        report_id: str = Field(default_factory=lambda: uuid.uuid4().hex[:12])
-        generated_at: str = Field(
-            default_factory=lambda: datetime.now(timezone.utc).isoformat()
-        )
-        final_scorecard: ScoreCard | None = None  # type: ignore[valid-type]
-        iteration_logs: list[IterationLog] = Field(default_factory=list)  # type: ignore[valid-type]
-        remaining_failures: list[dict[str, Any]] = Field(default_factory=list)
-        markdown: str = ""
-        json_data: dict[str, Any] = Field(default_factory=dict)
+from forgeai.models import IterationLog, JudgeResult, QualityReport, ScoreCard
 
 
 # ═══════════════════════════════════════════════════════════════════════════
