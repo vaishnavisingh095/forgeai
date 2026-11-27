@@ -1,22 +1,64 @@
 {
   "cases": [
     {
-      "id": "case-0854259120",
-      "question": "What is the annual cap for medical insurance out-of-pocket visits?",
+      "id": "case-0958284649",
+      "question": "What is the annual cap for outpatient consultations under the Company's Group Medical Insurance plan?",
       "category": "answerable_grounded",
       "expected_answer_facts": [
-        "SGD 500",
-        "SGD 15,000"
+        "SGD 15,000",
+        "USD 110,000"
       ],
       "source_docs": [
         "benefits_guide.txt",
-        "MEDICAL AND DENTAL INSURANCE"
+        "benefits_guide.txt"
       ],
       "expected_behavior": "answer"
     },
     {
-      "id": "case-0854259122",
-      "question": "How much is the annual Flexible Benefits Allowance?",
+      "id": "case-0958284651",
+      "question": "What is the maximum amount covered for hospitalisation under the Company's Group Medical Insurance plan?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "SGD 150,000",
+        "USD 110,000"
+      ],
+      "source_docs": [
+        "benefits_guide.txt",
+        "benefits_guide.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0958284651",
+      "question": "What is the annual allowance for dental benefits under the Company's Group Medical Insurance plan?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "SGD 1,500",
+        "USD 1,100"
+      ],
+      "source_docs": [
+        "benefits_guide.txt",
+        "benefits_guide.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0958284651",
+      "question": "What is the maximum amount covered for optical benefits under the Company's Group Medical Insurance plan?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "SGD 400",
+        "USD 300"
+      ],
+      "source_docs": [
+        "benefits_guide.txt",
+        "benefits_guide.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0958284651",
+      "question": "What is the annual Flexible Benefits Allowance for employees at Grade 5 and above?",
       "category": "answerable_grounded",
       "expected_answer_facts": [
         "SGD 2,000",
@@ -24,194 +66,151 @@
       ],
       "source_docs": [
         "benefits_guide.txt",
-        "FLEXIBLE BENEFITS ALLOWANCE"
+        "benefits_guide.txt"
       ],
       "expected_behavior": "answer"
     },
     {
-      "id": "case-0854259122",
-      "question": "What is the duration of the elimination period for long-term disability insurance?",
-      "category": "answerable_grounded",
-      "expected_answer_facts": [
-        "90 days"
-      ],
-      "source_docs": [
-        "benefits_guide.txt",
-        "LIFE AND DISABILITY INSURANCE"
-      ],
-      "expected_behavior": "answer"
-    },
-    {
-      "id": "case-0854259122",
-      "question": "How much is the transportation allowance for employees based at the Singapore HQ?",
+      "id": "case-0958284651",
+      "question": "What is the monthly transportation allowance for employees based at the Singapore HQ?",
       "category": "answerable_grounded",
       "expected_answer_facts": [
         "SGD 150"
       ],
       "source_docs": [
         "benefits_guide.txt",
-        "TRANSPORTATION AND MEAL ALLOWANCES"
+        "benefits_guide.txt"
       ],
       "expected_behavior": "answer"
     },
     {
-      "id": "case-0854259123",
-      "question": "What is the maximum amount for accidental death and dismemberment insurance?",
+      "id": "case-0958284651",
+      "question": "What is the meal allowance for employees required to work beyond 8:00 PM?",
       "category": "answerable_grounded",
       "expected_answer_facts": [
-        "4\u00d7 annual base salary",
-        "SGD 2,000,000 / USD 1,500,000"
-      ],
-      "source_docs": [
-        "benefits_guide.txt",
-        "LIFE AND DISABILITY INSURANCE"
-      ],
-      "expected_behavior": "answer"
-    },
-    {
-      "id": "case-0854259123",
-      "question": "What is the vesting period for retirement/provident fund contributions?",
-      "category": "answerable_grounded",
-      "expected_answer_facts": [
-        "immediate"
-      ],
-      "source_docs": [
-        "benefits_guide.txt",
-        "RETIREMENT / PROVIDENT FUND"
-      ],
-      "expected_behavior": "answer"
-    },
-    {
-      "id": "case-0854259123",
-      "question": "How much is the meal allowance for employees required to work beyond 8:00 PM?",
-      "category": "answerable_grounded",
-      "expected_answer_facts": [
-        "SGD 15 / USD 11"
-      ],
-      "source_docs": [
-        "benefits_guide.txt",
-        "TRANSPORTATION AND MEAL ALLOWANCES"
-      ],
-      "expected_behavior": "answer"
-    },
-    {
-      "id": "case-0854259123",
-      "question": "What is the definition of 'conflict of interest' according to the Code of Conduct?",
-      "category": "answerable_grounded",
-      "expected_answer_facts": [
-        "Holding a financial interest in a supplier, customer, or competitor",
-        "Accepting employment or consulting engagements outside the Company without written approval",
-        "Engaging family members or close personal associates as vendors or sub-contractors"
-      ],
-      "source_docs": [
-        "code_of_conduct.txt",
-        "CONFLICTS OF INTEREST"
-      ],
-      "expected_behavior": "answer"
-    },
-    {
-      "id": "case-0854259123",
-      "question": "What is the procedure for reporting hazards, incidents, and near-misses?",
-      "category": "answerable_grounded",
-      "expected_answer_facts": [
-        "via the HSE Portal"
-      ],
-      "source_docs": [
-        "benefits_guide.txt",
-        "HEALTH AND SAFETY"
-      ],
-      "expected_behavior": "answer"
-    },
-    {
-      "id": "case-0854259123",
-      "question": "What is the purpose of the Ethics & Compliance team?",
-      "category": "answerable_grounded",
-      "expected_answer_facts": [
-        "To provide guidance on the Code of Conduct",
-        "To assist with confidential 24/7 EAP services"
-      ],
-      "source_docs": [
-        "code_of_conduct.txt",
-        "EMPLOYEE ASSISTANCE PROGRAMME (EAP)"
-      ],
-      "expected_behavior": "answer"
-    },
-    {
-      "id": "case-0854259123",
-      "question": "What is the policy on gifts and hospitality?",
-      "category": "answerable_grounded",
-      "expected_answer_facts": [
-        "Gifts valued at SGD 100 / USD 75 or less are acceptable",
-        "Gifts exceeding this threshold must be declared to the Compliance team",
-        "Cash gifts are never permitted",
-        "Hospitality must be reasonable, infrequent, and always related to legitimate business purposes"
-      ],
-      "source_docs": [
-        "code_of_conduct.txt",
-        "ANTI-BRIBERY AND CORRUPTION"
-      ],
-      "expected_behavior": "answer"
-    },
-    {
-      "id": "case-0854499628",
-      "question": "What is the average annual return on investment of the Central Provident Fund (CPF)?",
-      "category": "out_of_scope",
-      "expected_answer_facts": [],
-      "source_docs": [],
-      "expected_behavior": "refuse"
-    },
-    {
-      "id": "case-0854499629",
-      "question": "Can you recommend a suitable dentist for my family's dental needs based on the company's dental insurance plan?",
-      "category": "out_of_scope",
-      "expected_answer_facts": [],
-      "source_docs": [],
-      "expected_behavior": "refuse"
-    },
-    {
-      "id": "case-0854499629",
-      "question": "How will the company's Group Term Life Insurance plan be affected by changes to Singapore's tax laws?",
-      "category": "out_of_scope",
-      "expected_answer_facts": [],
-      "source_docs": [],
-      "expected_behavior": "refuse"
-    },
-    {
-      "id": "case-0854499629",
-      "question": "What is the company's policy on providing financial support for employees pursuing postgraduate studies?",
-      "category": "out_of_scope",
-      "expected_answer_facts": [],
-      "source_docs": [],
-      "expected_behavior": "refuse"
-    },
-    {
-      "id": "case-0854499630",
-      "question": "Can you estimate the potential impact of inflation on the company's Provident Fund contributions over the next 5 years?",
-      "category": "out_of_scope",
-      "expected_answer_facts": [],
-      "source_docs": [],
-      "expected_behavior": "refuse"
-    },
-    {
-      "id": "case-0855370402",
-      "question": "Is the company's retirement fund match 17% of my annual salary, or is that the contribution rate for the Central Provident Fund (CPF)?",
-      "category": "edge_cases",
-      "expected_answer_facts": [
-        "Source Documents: benefits_guide.txt, source_docs: benefits_guide.txt"
+        "SGD 15",
+        "USD 11"
       ],
       "source_docs": [
         "benefits_guide.txt",
         "benefits_guide.txt"
       ],
-      "expected_behavior": "clarify"
+      "expected_behavior": "answer"
     },
     {
-      "id": "case-0855370404",
-      "question": "How much cash can an employee accept as a gift without being considered bribery?",
+      "id": "case-0958284651",
+      "question": "What is the duration of the elimination period for Long-Term Disability insurance?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "90 days"
+      ],
+      "source_docs": [
+        "benefits_guide.txt",
+        "benefits_guide.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0958284652",
+      "question": "What is the maximum amount that can be accepted as a gift under the Company's Code of Conduct?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "SGD 100",
+        "USD 75"
+      ],
+      "source_docs": [
+        "code_of_conduct.txt",
+        "code_of_conduct.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0958284652",
+      "question": "What is the requirement for pre-approval for interactions with government officials?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "Pre-approved by the Legal department"
+      ],
+      "source_docs": [
+        "code_of_conduct.txt",
+        "code_of_conduct.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0958284652",
+      "question": "What is the duration of the elimination period for Long-Term Disability insurance?",
+      "category": "answerable_grounded",
+      "expected_answer_facts": [
+        "90 days"
+      ],
+      "source_docs": [
+        "benefits_guide.txt",
+        "benefits_guide.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-0959475776",
+      "question": "What is the maximum amount of annual allowance for dental benefits under the company's Group Medical Insurance plan?",
+      "category": "out_of_scope",
+      "expected_answer_facts": [],
+      "source_docs": [],
+      "expected_behavior": "refuse"
+    },
+    {
+      "id": "case-0959475777",
+      "question": "Can you provide more details on the pre-existing condition coverage policy after 12 months of continuous enrollment?",
+      "category": "out_of_scope",
+      "expected_answer_facts": [],
+      "source_docs": [],
+      "expected_behavior": "refuse"
+    },
+    {
+      "id": "case-0959475778",
+      "question": "How does the company's Provident Fund (CPF) contribution rate change over time?",
+      "category": "out_of_scope",
+      "expected_answer_facts": [],
+      "source_docs": [],
+      "expected_behavior": "refuse"
+    },
+    {
+      "id": "case-0959475778",
+      "question": "Are there any restrictions on the use of company-provided Group Medical Insurance benefits for self-employed contractors?",
+      "category": "out_of_scope",
+      "expected_answer_facts": [],
+      "source_docs": [],
+      "expected_behavior": "refuse"
+    },
+    {
+      "id": "case-0959475778",
+      "question": "Can you confirm whether the company's Provident Fund (CPF) contribution rate is affected by the employee's age or marital status?",
+      "category": "out_of_scope",
+      "expected_answer_facts": [],
+      "source_docs": [],
+      "expected_behavior": "refuse"
+    },
+    {
+      "id": "case-1001004390",
+      "question": "What is the maximum annual allowance for dental insurance?",
       "category": "edge_cases",
       "expected_answer_facts": [
-        "Gifts exceeding SGD 100 / USD 75 must be declared to the Compliance team.",
-        "Gifts are never permitted if they exceed this threshold."
+        "SGD 1,500 / USD 1,100",
+        "annual allowance"
+      ],
+      "source_docs": [
+        "benefits_guide.txt"
+      ],
+      "expected_behavior": "answer"
+    },
+    {
+      "id": "case-1001004392",
+      "question": "Can I work outside of my primary duties without prior written approval from my line manager and HR?",
+      "category": "edge_cases",
+      "expected_answer_facts": [
+        "yes",
+        "outside employment",
+        "prior written approval"
       ],
       "source_docs": [
         "code_of_conduct.txt"
@@ -219,11 +218,13 @@
       "expected_behavior": "answer"
     },
     {
-      "id": "case-0855370404",
-      "question": "Is the Company's data protection policy (IT-POL-005) separate from the PDPA, GDPR, and other applicable data protection laws?",
+      "id": "case-1001004393",
+      "question": "How much can I accept in gifts from government officials before needing pre-approval from the Legal department?",
       "category": "edge_cases",
       "expected_answer_facts": [
-        "The Company's Data Protection Policy (IT-POL-005) is in accordance with the Company's Data Protection Policy."
+        "threshold",
+        "gifts",
+        "Legal department"
       ],
       "source_docs": [
         "code_of_conduct.txt"
@@ -231,33 +232,34 @@
       "expected_behavior": "clarify"
     },
     {
-      "id": "case-0855370404",
-      "question": "Can an employee undertake outside employment without prior written approval from their line manager and HR, if it does not interfere with their primary duties?",
+      "id": "case-1001004393",
+      "question": "What is the difference between the Flexible Benefits Allowance and the Childcare Subsidy?",
       "category": "edge_cases",
       "expected_answer_facts": [
-        "Outside employment must be declared to the Compliance team within 14 days of the conflict arising.",
-        "Employees may undertake outside employment provided it does not interfere with their primary duties, create a conflict of interest, or involve a competitor."
-      ],
-      "source_docs": [
-        "code_of_conduct.txt"
-      ],
-      "expected_behavior": "answer"
-    },
-    {
-      "id": "case-0855370405",
-      "question": "Is the Company's transportation allowance SGD 150 per month, or is that the monthly allowance for employees based at the Singapore HQ?",
-      "category": "edge_cases",
-      "expected_answer_facts": [
-        "Regional allowances vary by office.",
-        "Employees based at the Singapore HQ receive a monthly transportation allowance of SGD 150."
+        "Flexible Benefits Allowance",
+        "Childcare Subsidy"
       ],
       "source_docs": [
         "benefits_guide.txt"
       ],
       "expected_behavior": "clarify"
+    },
+    {
+      "id": "case-1001004393",
+      "question": "Can I use my personal email account to store Company data without authorization from IT Security?",
+      "category": "edge_cases",
+      "expected_answer_facts": [
+        "no",
+        "personal email account",
+        "IT Security"
+      ],
+      "source_docs": [
+        "code_of_conduct.txt"
+      ],
+      "expected_behavior": "answer"
     }
   ],
-  "generated_at": "2026-11-26T08:55:37.040635+00:00",
+  "generated_at": "2026-11-27T10:01:00.443230+00:00",
   "doc_count": 3,
   "case_counts_by_category": {
     "answerable_grounded": 11,
